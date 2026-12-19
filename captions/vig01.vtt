@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:03.000 --> 00:00:14.900
+In October 1979, Lt. Riley Joe Gladden was preparing to land 60 tons of U.S. Navy
+Lockheed P-3B Orion—carrying 12 crew members—onto one of Earth's strangest runways:
+
+00:00:15.100 --> 00:00:20.770
+Runway 27 at the Rock of Gibraltar.
+
+00:00:21.000 --> 00:00:32.190
+The strip was only 6,000 feet long, chopped off at both ends by deep ocean water,
+and tucked right under a sheer 1,398-foot wall of solid limestone.
+
+00:00:32.450 --> 00:00:47.140
+On the British commercial approach chart, one warning jumped off the page: approaches
+to Runway 27 may incur unpredicted moderate, severe, or EXTREME turbulence.
+
+00:00:47.400 --> 00:00:55.410
+Pilots don't throw the word “extreme” around lightly.
+The FAA grades turbulence on four official levels:
+
+00:00:55.600 --> 00:01:08.710
+Light, where your soda barely ripples; Moderate, where you strain against your belt;
+Severe, where sudden G-forces toss loose gear and the plane momentarily defies control;
+
+00:01:08.950 --> 00:01:19.630
+and Extreme—where an aircraft is violently tossed about,
+practically impossible to control, and may suffer permanent structural damage.
+
+00:01:19.900 --> 00:01:30.350
+Which raises a physics puzzle: sea-level air weighs barely 1.2 kg per cubic meter—
+almost 800 times lighter than water.
+
+00:01:30.600 --> 00:01:38.750
+How can invisible air blowing past a stationary rock pack enough punch
+to bend or break a 60-ton aluminum warplane?
+
+00:01:40.420 --> 00:01:53.740
+Aerodynamicists start with a surprising rule: in physics, air and water are both
+fluids, governed by the exact same equations of motion—the Navier-Stokes equations.
+
+00:01:53.970 --> 00:02:03.190
+Watch what happens in a flow channel when smooth, layered—or laminar—fluid
+glides past a streamlined airplane wing.
+
+00:02:03.420 --> 00:02:16.650
+Because the wing tapers gently, the thin surface layer—the boundary layer—stays
+neatly attached all the way off the tail, leaving almost zero wake behind it.
+
+00:02:16.920 --> 00:02:25.910
+Now swap that smooth wing for a bluff, sharp-edged obstacle—
+like a river boulder, or a 1,400-foot vertical cliff.
+
+00:02:26.170 --> 00:02:34.100
+As fluid slams into the front face, it squeezes upward over the top,
+accelerating sharply across the narrow crest.
+
+00:02:34.370 --> 00:02:47.570
+At that razor-sharp corner, momentum carries the stream straight out into space:
+the boundary layer tears loose from the rock—an event called flow separation.
+
+00:02:47.820 --> 00:03:02.450
+Behind the cliff, high-speed air curls violently downward into the low-pressure void,
+rolling up into swirling whirlpools called eddy currents and vortex streets—
+
+00:03:02.670 --> 00:03:09.870
+turning the entire downwind region into a churning washing machine of rotating fluid.
+
+00:03:11.520 --> 00:03:22.080
+In fact, the Rock of Gibraltar was so notorious for wrecking early airplanes that
+it sparked one of the first mountain wind-tunnel experiments in aviation history.
+
+00:03:22.320 --> 00:03:42.580
+In 1929, British researchers J.H. Field and H. Warden at the National Physical Lab
+carved an exact 1:5,000 scale model of Gibraltar and bolted it inside a wind tunnel.
+
+00:03:42.820 --> 00:04:00.070
+Using tiny silk thread flags and white smoke filaments, they mapped giant corkscrew
+vortices—and proved their map was real by flying balloons and kites off the actual Rock!
+
+00:04:00.320 --> 00:04:12.260
+In 1977 and '78—just one year before Grandpa Joe landed there—
+British Met Office engineers repeated those wind-tunnel tests with modern sensors.
+
+00:04:12.520 --> 00:04:24.850
+Watch our Computational Fluid Dynamics simulation over Gibraltar's real profile
+when brisk easterly Levanter winds strike the sheer eastern cliff:
+
+00:04:25.070 --> 00:04:32.000
+First, wind accelerates up and over the jagged crest
+at up to 1.5 times its normal speed.
+
+00:04:32.220 --> 00:04:45.090
+Second, separating off the ridge, it plunges down the western slope in 2,000+ ft/min
+downdrafts, curling into horizontal barrel-rolling cylinders called lee rotors.
+
+00:04:45.320 --> 00:04:58.820
+And third, right across Runway 27's glidepath, those rotors create severe wind shear—
+flipping a 25-knot headwind into a 25-knot tailwind and robbing a wing of lift!
+
+00:05:00.470 --> 00:05:06.760
+So how does hitting one of those invisible rotors
+actually cause structural damage to an airplane?
+
+00:05:06.970 --> 00:05:20.680
+Inside the P-3 Orion's 99-foot wing is an aluminum skeleton called the wing box:
+front and rear I-beam spars connected by ribs and thousands of flush rivets.
+
+00:05:20.920 --> 00:05:28.470
+In calm 1-G flight, those spars flex slightly upward
+to hold up 60 tons of airplane.
+
+00:05:28.720 --> 00:05:36.420
+Wing lift depends heavily on Angle of Attack—
+the angle between the wing chord and the oncoming air.
+
+00:05:36.670 --> 00:05:45.800
+Now imagine flying at over 200 knots out of a rising eddy and slamming,
+in a fifth of a second, straight into a descending column of air.
+
+00:05:46.020 --> 00:05:55.830
+Even though the nose hasn't moved, the relative wind tilts abruptly,
+spiking the wing's Angle of Attack instantaneously.
+
+00:05:56.070 --> 00:06:14.790
+Lift can spike to +3 G's or slam to -1.5 G's—hitting those aluminum spars with
+nearly 200 tons of upward punch, then yanking downward with 90 tons a heartbeat later!
+
+00:06:15.020 --> 00:06:30.890
+Exceed the design limit load, and metal yields: flush rivets shear, aluminum skins
+wrinkle, engine mounts twist, or a main spar cracks—like bending a paperclip!
+
+00:06:31.120 --> 00:06:44.620
+That's why pilots use an engineering shield on the V-n flight envelope diagram
+called maneuvering—or rough-air penetration—speed, Va.
+
+00:06:44.870 --> 00:06:51.160
+Fly too fast into extreme turbulence, and a monster gust
+bends the wing past its structural breaking point.
+
+00:06:51.420 --> 00:07:10.270
+But slow down to penetration speed first, and the wing aerodynamically stalls—
+briefly losing grip on the air—before G-forces can ever damage the aluminum spars!
+
+00:07:11.910 --> 00:07:31.080
+Once Riley Joe's crew slowed down and banked onto short final, one more piece of
+engineering gave their P-3 a huge edge over a jet: four Allison T56 turboprops.
+
+00:07:31.310 --> 00:07:47.460
+In a pure jet, if wind shear drops your airspeed 50 feet above the runway, you wait
+3 to 5 agonizing seconds for heavy internal compressor fans to spin up.
+
+00:07:47.710 --> 00:08:01.150
+The P-3's turboprops work completely differently: a hydraulic governor keeps all
+four 13.5-foot propellers spinning at a constant 100% speed—1,020 RPM!
+
+00:08:01.410 --> 00:08:14.030
+Push the power levers forward, and pressurized oil inside the prop dome twists
+all 16 giant blades to take a huge bite of air in under half a second.
+
+00:08:14.260 --> 00:08:28.430
+Even better, those four prop discs blast high-speed slipstream air straight across
+the wing—creating instant blown-wing lift before the plane even speeds up!
+
+00:08:28.660 --> 00:08:45.660
+And on touchdown on Gibraltar's 6,000-foot strip, lifting the throttles into reverse
+pitch turns four propellers into 13-foot airbrakes—stopping 60 tons well before the sea.
+
+00:08:47.310 --> 00:08:56.510
+Want to see Gibraltar's flow separation and lee rotors with your own eyes today?
+Try two 60-second aerodynamics experiments at home.
+
+00:08:56.760 --> 00:09:09.070
+First, hold the rounded back of a spoon in a smooth stream of faucet water:
+the boundary layer hugs the curve cleanly—just like a streamlined wing.
+
+00:09:09.310 --> 00:09:22.940
+Now hold a flat square spatula tilted edge-on into the stream: watch the water
+tear loose off the sharp edge and curl into swirling lee eddies behind the blade!
+
+00:09:23.160 --> 00:09:46.280
+Second, stand a thick book upright in front of a box fan and probe behind the top
+edge with a tissue streamer on a pencil—watch it point backward inside the lee rotor!
+
+00:09:46.510 --> 00:09:59.860
+And next time you talk with Grandpa Joe, ask him: what rough-air speed did CAC 5
+fly around the Rock—and how hard were his hands and feet working on short final?

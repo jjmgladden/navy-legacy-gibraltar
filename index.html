@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>Navy Legacy: The Rock of Gibraltar — Interactive Homeschool & Documentary Theater</title>
+<style>
+  :root {
+    --bg-deep: #070d15;
+    --bg-panel: #0f1926;
+    --bg-card: #142234;
+    --bg-hover: #1b2e46;
+    --gold: #ebb644;
+    --gold-soft: rgba(235, 182, 68, 0.18);
+    --cyan: #69e4ff;
+    --cyan-soft: rgba(105, 228, 255, 0.15);
+    --mint: #73f2b9;
+    --coral: #ff7364;
+    --text-main: #f4f7fb;
+    --text-muted: #a6bdd3;
+    --border: rgba(135, 175, 210, 0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 20% 0%, #102033 0%, var(--bg-deep) 65%);
+    color: var(--text-main);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  header {
+    background: rgba(10, 17, 26, 0.92);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .brand-kicker {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 1.6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .brand-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+  .tab-btn.active {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .controls-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-pill input { accent-color: var(--gold); cursor: pointer; }
+
+  .container {
+    max-width: 1560px;
+    margin: 0 auto;
+    padding: 22px 26px 48px;
+  }
+  .theater-grid {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .theater-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Resume Banner when inside an Explorer Deep-Dive */
+  .resume-banner {
+    display: none;
+    background: linear-gradient(90deg, rgba(16, 48, 68, 0.96), rgba(24, 38, 56, 0.96));
+    border: 2px solid var(--cyan);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .resume-banner.visible { display: flex; flex-wrap: wrap; }
+  .resume-info { display: flex; align-items: center; gap: 12px; }
+  .badge-science {
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .resume-btn {
+    background: var(--gold);
+    color: #09111a;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .resume-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+  /* Video Stage & Non-Intrusive Explorer Overlay Toast */
+  .video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+  }
+  .cinema-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    transform: translateX(-50%);
+    max-width: 86%;
+    background: rgba(8, 12, 16, 0.82);
+    color: #ffffff;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    font-size: clamp(13px, 1.45vw, 20px);
+    line-height: 1.38;
+    text-align: center;
+    padding: 6px 15px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    white-space: pre-line;
+    pointer-events: none;
+    z-index: 15;
+    display: none;
+  }
+  .cinema-caption.visible { display: inline-block; }
+  .explorer-toast {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 380px;
+    max-width: calc(100% - 40px);
+    background: rgba(11, 22, 35, 0.94);
+    border: 2px solid var(--cyan);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    transform: translateX(430px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 20;
+  }
+  .explorer-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .toast-kicker {
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .toast-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .toast-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 11px;
+  }
+  .toast-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-explore-now {
+    flex: 1;
+    background: var(--cyan);
+    color: #06131f;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-explore-now:hover { filter: brightness(1.1); }
+  .btn-dismiss {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  /* Now Playing Meta & Study Drawer */
+  .now-playing-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-top: 16px;
+  }
+  .np-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .np-kicker {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .np-title { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .np-desc { color: var(--text-muted); font-size: 14.5px; margin-bottom: 16px; }
+
+  .deepdive-hooks-box {
+    background: rgba(16, 32, 48, 0.75);
+    border: 1px solid rgba(105, 228, 255, 0.35);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .dd-box-hdr {
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    letter-spacing: 0.8px;
+  }
+  .dd-hook-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .dd-hook-row:last-child { margin-bottom: 0; }
+  .dd-btn {
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dd-btn:hover { background: var(--cyan); color: #06131f; }
+
+  /* Homeschool Lab Guide inside Deep-Dive */
+  .lab-guide {
+    display: none;
+    margin-top: 16px;
+    background: rgba(15, 30, 44, 0.9);
+    border: 1px solid rgba(115, 242, 185, 0.4);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .lab-guide.visible { display: block; }
+  .lab-guide h3 { color: var(--mint); font-size: 17px; margin-bottom: 10px; }
+  .lab-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) { .lab-cols { grid-template-columns: 1fr; } }
+  .lab-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+  .lab-box h4 { color: var(--gold); font-size: 14px; margin-bottom: 7px; font-family: Consolas, monospace; }
+  .lab-box ul { padding-left: 18px; color: var(--text-muted); font-size: 13.5px; }
+  .lab-box li { margin-bottom: 6px; }
+
+  /* Right Sidebar: Bite-Sized Episode Playlist */
+  .sidebar-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .sidebar-hdr {
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .ep-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .ep-item:hover { background: var(--bg-hover); transform: translateX(2px); }
+  .ep-item.active {
+    border-color: var(--gold);
+    background: linear-gradient(90deg, rgba(235, 182, 68, 0.14), var(--bg-card));
+  }
+  .ep-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .ep-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .ep-sub { font-size: 12.5px; color: var(--text-muted); }
+  .ep-chip {
+    display: inline-block;
+    margin-top: 7px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    border: 1px solid rgba(105, 228, 255, 0.35);
+  }
+
+  /* Explorer Library Grid View */
+  .library-view { display: none; }
+  .library-view.visible { display: block; }
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .lib-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .lib-card.ready { border-color: rgba(105, 228, 255, 0.55); }
+  .status-pill {
+    display: inline-block;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+  .status-ready { background: rgba(115, 242, 185, 0.16); color: var(--mint); border: 1px solid var(--mint); }
+  .status-plan { background: rgba(235, 182, 68, 0.14); color: var(--gold); border: 1px solid rgba(235, 182, 68, 0.45); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-kicker">VP-8 Fighting Tigers • 1979 Cold War Chronicle & Homeschool STEM Series</div>
+    <div class="brand-title">Navy Legacy: The Rock of Gibraltar</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" id="tabEpisodes" onclick="switchMode('episodes')">🎬 Bite-Sized Episodes (Homeschool)</button>
+    <button class="tab-btn" id="tabLibrary" onclick="switchMode('library')">🔬 Explorer Deep-Dive Library</button>
+    <button class="tab-btn" id="tabMovie" onclick="switchMode('movie')">🍿 Continuous Movie-Night Mode</button>
+  </div>
+  <div class="controls-right">
+    <label class="toggle-pill" title="Switch between Burned-In Captioned and Clean video masters">
+      <input type="checkbox" id="captionToggle" checked onchange="toggleCaptions()" />
+      <span>Captions</span>
+    </label>
+  </div>
+</header>
+
+<div class="container">
+  <!-- THEATER VIEW -->
+  <div id="theaterView" class="theater-grid">
+    <div>
+      <!-- Pause & Resume Active Banner -->
+      <div id="resumeBanner" class="resume-banner">
+        <div class="resume-info">
+          <span class="badge-science">🔬 EXPLORER DEEP-DIVE ACTIVE</span>
+          <span id="resumeText" style="font-size:14px; font-weight:600;">Main Episode Bookmarked</span>
+        </div>
+        <button class="resume-btn" onclick="returnToBookmarkedEpisode()">↩ Return &amp; Resume Episode</button>
+      </div>
+
+      <!-- 16:9 Video Player + Non-Intrusive Top-Right Explorer Callout -->
+      <div class="video-stage">
+        <video id="mainPlayer" controls playsinline preload="metadata"><track id="mainTrack" kind="captions" srclang="en" label="English" /></video>
+        <div id="cinemaCaption" class="cinema-caption"></div>
+        <div id="explorerToast" class="explorer-toast">
+          <div class="toast-kicker" id="toastKicker">🔬 EXPLORE AEROSPACE DEEP-DIVE</div>
+          <div class="toast-title" id="toastTitle">Deep-Dive Title</div>
+          <div class="toast-sub" id="toastSub">Pause this episode right here, explore the technical science &amp; at-home lab, and auto-resume right where you left off.</div>
+          <div class="toast-actions">
+            <button class="btn-explore-now" onclick="launchActiveToastVignette()">Explore Deep-Dive ▸</button>
+            <button class="btn-dismiss" onclick="dismissToast()">Keep Watching</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Now Playing Details & Study Drawer -->
+      <div class="now-playing-card">
+        <div class="np-header">
+          <div>
+            <div class="np-kicker" id="npKicker">CHAPTER I</div>
+            <div class="np-title" id="npTitle">Episode Title</div>
+          </div>
+          <div id="npRuntime" style="font-family:Consolas,monospace; color:var(--gold); font-size:14px; font-weight:700;"></div>
+        </div>
+        <p class="np-desc" id="npDesc"></p>
+
+        <!-- Available Deep-Dives for Current Episode -->
+        <div id="episodeHooksBox" class="deepdive-hooks-box">
+          <div class="dd-box-hdr">🔬 LINKED HOMESCHOOL STEM DEEP-DIVES (PAUSE &amp; AUTO-RESUME ENABLED)</div>
+          <div id="episodeHooksList"></div>
+        </div>
+
+        <!-- Homeschool Lab Guide (Visible when watching a Deep-Dive Vignette) -->
+        <div id="labGuideBox" class="lab-guide">
+          <h3 id="labTitle">🧪 Homeschool Engineering Lab &amp; Discussion Guide</h3>
+          <div class="lab-cols">
+            <div class="lab-box">
+              <h4>KEY TECHNICAL CONCEPTS</h4>
+              <ul id="labConcepts"></ul>
+            </div>
+            <div class="lab-box">
+              <h4>60-SECOND AT-HOME LAB &amp; QUESTIONS FOR GRANDPA JOE</h4>
+              <ul id="labExperiments"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar: Bite-Sized Episodes & Ready Deep-Dives -->
+    <aside class="sidebar-panel">
+      <div class="sidebar-hdr" id="sidebarHeader">Bite-Sized Episodes (Ch. I – V)</div>
+      <div id="episodeList"></div>
+      <div class="sidebar-hdr" style="margin-top:20px; color:var(--cyan);">Ready STEM Deep-Dive Vignettes</div>
+      <div id="vignetteSidebarList"></div>
+    </aside>
+  </div>
+
+  <!-- EXPLORER LIBRARY VIEW -->
+  <div id="libraryView" class="library-view">
+    <h2 style="font-size:26px; margin-bottom:6px;">Inside the Cold War Sub-Hunter: Lockheed P-3B Orion Explorer Curriculum</h2>
+    <p style="color:var(--text-muted); max-width:980px;">Each deep-dive vignette can be launched standalone below for homeschool STEM lessons, or triggered mid-episode with seamless bookmark pause-and-resume.</p>
+    <div class="lib-grid" id="libraryGrid"></div>
+  </div>
+</div>
+
+<script>
+const EPISODES = [
+  {
+    id: "ep01",
+    kicker: "CHAPTER I  •  5m 26s",
+    title: "Join the Navy, See the World",
+    runtime: "5:26",
+    desc: "Lt. 'Riley Joe' Gladden and Mission Commander Lt. John 'Mad Jack' Bramer lead VP-8 Combat Aircrew 5 from NAS Brunswick, Maine through Lajes to NAS Rota, Spain—featuring original 1978–1979 8mm crew, wives, and kids bonding footage with real recorded 1979 voices, Soviet cruiser rigging, and the memory of Lt. Donny 'Mouse' Merz.",
+    captioned: "./videos/ep01_v4.mp4",
+    clean: "./videos/ep01_v4.mp4",
+    hooks: [
+      { start: 168, end: 184, vigId: "vig02", label: "Trigger @ 2:48 — How the P-3's Tail MAD Boom Hunts Submerged Soviet Submarines" }
+    ]
+  },
+  {
+    id: "ep02",
+    kicker: "CHAPTER II  •  3m 15s",
+    title: "The Gateway",
+    runtime: "3:15",
+    desc: "Why a 2.6-square-mile limestone peninsula at the mouth of the Mediterranean shaped 2,000 years of naval history—from the Pillars of Hercules and 1704 Royal Navy capture to Gen. Eisenhower's WWII headquarters and Generalissimo Franco's closed Spanish border.",
+    captioned: "./videos/ep02_v2.mp4",
+    clean: "./videos/ep02_v2.mp4",
+    hooks: []
+  },
+  {
+    id: "ep03",
+    kicker: "CHAPTER III  •  3m 58s",
+    title: "Big Rocks Always Win",
+    runtime: "3:58",
+    desc: "Low-altitude 200-foot night and fog patrols through the 8-mile Straits of Gibraltar between the 1,398-foot Rock and Morocco's 2,762-foot Mount Jebel Musa—and the solemn June 3, 1972 tragedy of sister squadron VP-44 (15 years before operational GPS).",
+    captioned: "./videos/ep03_v1.mp4",
+    clean: "./videos/ep03_v1.mp4",
+    hooks: [
+      { start: 72, end: 88, vigId: "vig02", label: "Trigger @ 1:12 — Why Tracking Subs with the MAD Boom Forces a P-3 Down to 200 Feet" }
+    ]
+  },
+  {
+    id: "ep04",
+    kicker: "CHAPTER IV  •  5m 19s",
+    title: "Engine Failure, Emergency Landing",
+    runtime: "5:19",
+    desc: "From Riley Joe's October 8–9, 1979 deployment journal: 'Ruby Hunter' 12-mile hemstitching off Soviet-aligned Algeria, an in-flight #1 engine restart emergency without Negative Torque Sensing (low prop oil), a night 3-engine divert to NAS Sigonella, and sleeping in the P-3's bunks.",
+    captioned: "./videos/ep04_v1.mp4",
+    clean: "./videos/ep04_v1.mp4",
+    hooks: []
+  },
+  {
+    id: "ep05",
+    kicker: "CHAPTER V  •  5m 29s",
+    title: "The Rock",
+    runtime: "5:29",
+    desc: "Combat Aircrew 5 threads a 400-meter air corridor into RAF Gibraltar's 6,000-foot water-to-water Runway 27—braving extreme lee-rotor turbulence Warnings and a hard 500-foot dogleg final turn with four big Allison turboprops.",
+    captioned: "./videos/ep05_v5.mp4",
+    clean: "./videos/ep05_v5.mp4",
+    hooks: [
+      { start: 150, end: 168, vigId: "vig01", label: "Trigger @ 2:30 — The Physics of 'The Rock': Wind Tunnels, CFD Lee Rotors, Wing Stress & 4 Big Props" }
+    ]
+  }
+];
+
+const VIGNETTES = [
+  {
+    id: "vig01",
+    ready: true,
+    kicker: "EXPLORER DEEP-DIVE #1  •  FLUID DYNAMICS & STRUCTURES  •  10m 03s",
+    title: "The Physics of 'The Rock': Wind Tunnels, CFD Lee Rotors, Wing-Spar G-Loads & Four Big Props",
+    runtime: "10:03",
+    linkedEp: "Episode 5 (T=2:30)",
+    desc: "How can invisible sea-level air (800× lighter than water) slam a 60-ton P-3B Orion hard enough to bend aluminum wing spars? Explore 2D Navier-Stokes CFD airflow simulations, the 1929 & 1977 1:5,000 Gibraltar smoke wind tunnels, V-n maneuvering speed (Va), and constant-speed 1,020 RPM Hamilton Standard propellers.",
+    captioned: "./videos/vig01_v2.mp4",
+    clean: "./videos/vig01_v2.mp4",
+    concepts: [
+      "Navier-Stokes Fluid Unity: Air & water obey identical equations; sharp cliff edges trigger Boundary-Layer Flow Separation & alternating Eddy Vortex Streets.",
+      "1929 NPL & 1977 Met Office Gibraltar Wind Tunnels: 1:5,000 scale model + silk flags verified by real balloons off the Rock.",
+      "Structural G-Loads & Maneuvering Speed (Va): Sudden vertical eddies spike Angle of Attack (+3G / ~200 tons upward to -1.5G / -90 tons); slowing to Va lets the wing stall safely before metal spars yield!",
+      "Constant-Speed 1,020 RPM Turboprops: Hydraulic blade-pitch bite in <0.5s + blown-wing slipstream lift + reverse-pitch airbrakes."
+    ],
+    experiments: [
+      "Kitchen-Faucet Wake Test (60s): Touch the curved back of a spoon to faucet water (attached boundary layer) vs. a tilted flat spatula (sharp-edge separation & swirling lee eddies!).",
+      "1929 Wind-Tunnel Probe (60s): Stand a thick book upright in front of a box fan and probe behind the top edge with a 3-inch tissue streamer taped to a pencil—watch it point BACKWARD inside the lee rotor!",
+      "Ask Grandpa Joe: What rough-air penetration speed did CAC 5 fly around the Rock, and how fast did four reverse-pitch props stop 60 tons on Runway 27?"
+    ]
+  },
+  {
+    id: "vig02",
+    ready: true,
+    kicker: "EXPLORER DEEP-DIVE #2  •  GEOMAGNETISM & QUANTUM ASW SENSORS  •  8m 23s",
+    title: "The Stinger: How the P-3 Orion's Tail MAD Boom Hunts Invisible Submarines",
+    runtime: "8:23",
+    linkedEp: "Episode 1 (T=2:48) & Episode 3 (T=1:12)",
+    desc: "Why seawater blocks radar and bends sonar, how 4,000 tons of steel submarine warps Earth's 45,000-gamma magnetic field, why the brutal 1/r³ Inverse-Cube Law forced Grandpa Joe down to 200 feet, and how quantum optically-pumped helium atoms inside a 14-foot fiberglass tail boom trigger a 'MADMAN!' cloverleaf trap.",
+    captioned: "./videos/vig02_v1.mp4",
+    clean: "./videos/vig02_v1.mp4",
+    concepts: [
+      "Electromagnetic Opacity vs. Geomagnetism: Seawater absorbs radar/light in feet, and thermoclines refract sound—but magnetic fields pass undisturbed through 1,000 ft of ocean.",
+      "Ferromagnetic Anomalies & The 1/r³ Inverse-Cube Law: Induced + permanent sub hull magnetism fades with distance CUBED (2× higher = 8× weaker; 10× higher = 1,000× weaker!).",
+      "14-Ft Fiberglass Isolation + 9-Term Compensator + Quantum AN/ASQ-81 Helium Magnetometer (Larmor electron spin precession at ~28 Hz per nanotesla/gamma).",
+      "P-3B Port Tactical Wall (SS-3 → NAV → TACCO → SS-1 → SS-2): Strip-chart S-curve dipole spike → 'MADMAN!' → MK-25 smoke float → Cloverleaf trapping turns."
+    ],
+    experiments: [
+      "Turn Your Phone Into a Real MAD Boom (60s): Open the free 'phyphox' app (Magnetometer graph, ~48 µT = 48,000 gammas). Tape a steel wrench underneath a wooden dining table ('submerged sub') and fly your phone 5 inches over the tabletop—watch the exact S-curve MADMAN spike!",
+      "Prove the 1/r³ Inverse-Cube Law: Fly the exact same pass twice as high (10 inches above the table) and watch the magnetic spike shrink ~8× smaller!",
+      "Ask Grandpa Joe: What did it feel like banking 60 tons of P-3B into a 200-foot cloverleaf turn over a burning MK-25 smoke marker when 'MADMAN!' echoed over the intercom?"
+    ]
+  },
+  {
+    id: "vig03",
+    ready: false,
+    kicker: "PLANNED MODULE #3  •  OCEAN ACOUSTICS & SIGNAL PROCESSING",
+    title: "Ears Under the Ocean: Sonobuoys, Thermoclines & Reading 'Waterfall Grams'",
+    runtime: "Planned (~8–9m)",
+    linkedEp: "Episode 3 (T=0:28)",
+    desc: "Passive LOFAR & directional DIFAR (SSQ-53) vs. active DICASS sonobuoys, Snell's Law sound refraction in deep thermoclines, and how SS-1 & SS-2 used AN/AQA-7 frequency spectrograms to identify Soviet submarine classes by propeller blade-rate harmonics."
+  },
+  {
+    id: "vig04",
+    ready: false,
+    kicker: "PLANNED MODULE #4  •  COLD WAR RECONNAISSANCE",
+    title: "The P-3 Mission: Sub-Hunting, 'Rigging' Spy Trawlers & 12-Mile Hemstitching",
+    runtime: "Planned (~8m)",
+    linkedEp: "Episode 1 & Episode 4 (Ruby Hunters)",
+    desc: "Inside VP-8's three-part Cold War mission: choke-point ASW barriers, 200-ft camera rigging of 'wolves in sheep's clothing,' and Pentagon-monitored PARPRO reconnaissance along hostile 12-nautical-mile borders."
+  },
+  {
+    id: "vig05",
+    ready: false,
+    kicker: "PLANNED MODULE #5  •  CREW RESOURCE MANAGEMENT",
+    title: "Twelve Men in an Aluminum Tube: Every Crew Role & Dual Command on CAC 5",
+    runtime: "Planned (~8–9m)",
+    linkedEp: "Episode 1 (T=2:24 & T=4:08)",
+    desc: "Meet all 12 stations aboard a 1979 P-3B—why command split between Mission Commander (Mad Jack) and Patrol Plane Commander (Riley Joe), plus the Flight Engineer, Navigator, Acoustic/MAD Operators, In-Flight Tech, and Ordnanceman."
+  },
+  {
+    id: "vig06",
+    ready: false,
+    kicker: "PLANNED MODULE #6  •  ENDURANCE AVIATION",
+    title: "A Day in the Life on a 12-Hour Patrol: 0100 Preflight, Loiter Shutdowns & Bunks",
+    runtime: "Planned (~8m)",
+    linkedEp: "Episode 4 (T=3:26)",
+    desc: "Why shutting down Engine #1 actually stretches a turbine patrol plane's range, plus hot galley meals, rotating lookouts, loading pressurized sonobuoy chutes, and sleeping in the CO/XO bunks."
+  },
+  {
+    id: "vig07",
+    ready: false,
+    kicker: "PLANNED MODULE #7  •  PRE-GPS NAVIGATION",
+    title: "Navigating at 300 Knots Before GPS: Dead Reckoning, Wind Triangles & Stars",
+    runtime: "Planned (~8m)",
+    linkedEp: "Episode 3 (T=2:58)",
+    desc: "How 1970s Navigators combined E6B wind triangles, Doppler sea-scatter radar, LORAN-C hyperbolic radio waves, and periscopic sextant star shots 15 years before operational GPS."
+  }
+];
+
+let appMode = "episodes"; // 'episodes' | 'library' | 'movie'
+let useCaptioned = true;
+let currentKind = "episode"; // 'episode' | 'vignette'
+let currentEpIdx = 0;
+let currentVigId = null;
+let bookmark = null; // { epIdx, time }
+let dismissedHooks = {};
+let activeToastVigId = null;
+
+const CAPTIONS_DATA = {"ep01": [[3.2, 12.65, "Earlier I wrote about two of the four most fascinating places\nI got to visit during my 25 years in Naval Aviation—"], [12.95, 20.65, "those being Midway Island, an atoll in the middle of the Pacific,\nand Diego Garcia in the Indian Ocean."], [21.05, 30.55, "This is an account of the third on that list: the 2.6 square miles\nknown as the Rock of Gibraltar, a British Overseas Territory,"], [30.9, 39.05, "and the Straits of Gibraltar that separate Europe and Africa\nand form the gateway to the Mediterranean Sea."], [39.45, 53.0, "The name Gibraltar comes from the Muslim general, Tariq ibn Ziyad,\nwho landed his forces there in 711 A.D. prior to conquering Iberia."], [54.82, 59.87, "All three of these locations are legendary for their strategic military value."], [60.12, 66.52, "And both Midway and Gibraltar airstrips are infamous\nfor their very hazardous approaches and departures."], [66.82, 73.07, "While Midway Island includes the bird-strike hazard\nof millions of large Gooney Birds (albatross),"], [73.32, 84.57, "Gibraltar presented its own major challenges—listed as #10\non the list of the most difficult airports worldwide."], [84.87, 91.04, "The details of those challenges will be noted later in this account.\nBut first, some background and context."], [92.87, 107.02, "This adventure came in the middle of my second deployment with the VP-8 Tigers,\nbeginning at NAF Lajes, Terceira Island in the Azores on July 7, 1979."], [107.57, 121.97, "On September 19, our crew—Combat Aircrew 5—said “Tchau” (goodbye)\nto the Azores and repositioned to NAS Rota, Spain for the rest of the deployment."], [122.42, 126.92, "At this point, I was the Combat Aircrew 5 Patrol Plane Commander,"], [127.22, 134.07, "and John—call sign “Mad Jack”—Bramer was the Mission Commander\nand Tactical Coordinator, or TACCO."], [134.47, 142.52, "On the previous deployment, we had been the junior officers\non Combat Aircrew 5, as the 3P (third pilot) and navigator."], [144.34, 155.89, "Mad Jack and I were both 26 years old, and as lieutenants, Combat Aircrew 5\nwas one of very few of our 15 aircrews led by first-tour junior officers."], [156.24, 172.74, "Our Cold War missions faced an enemy with massive nuclear capability—\noperating in unfriendly waters, all weather, and far from search and rescue."], [173.09, 181.04, "Once airborne, we were on our own to lead our crew\nof three even younger officers and eight enlisted specialists."], [181.39, 185.34, "I had a grand total of flight time of just under 1,200 hours."], [185.64, 194.52, "It still blows my mind that the Navy gave us—and many others—\nsuch consequential responsibilities at such young ages and experience levels."], [196.34, 205.49, "These deployments were a very strong bonding experience for aircrews.\nTwo such deployments made Mad Jack and me friends for life!"], [205.74, 208.89, "And the same goes for Deb, and John's wife, Susan."], [209.79, 214.74, "[1979 8mm film audio — Joe: “Okay, one more, Bram. Give me a big slurp!”]"], [220.54, 225.64, "[1979 8mm film audio — Crew & families: “Hi Joe!” … “Mad Jack!”]"], [245.14, 253.01, "We lobbied the operations officer very hard to remain together\nwith mostly the same enlisted cadre for the second deployment."], [254.85, 266.9, "As Mission Commander, Mad Jack had final say in mission decisions;\nas Plane Commander, I had final say regarding safe conduct of the flight."], [267.25, 277.4, "Our squadron was still operating in the shadow of the horrific crash\nthat occurred less than one year earlier, on September 22, 1978."], [277.7, 285.2, "On that date we lost eight squadron mates—\nincluding our fellow crew member, Lt. Donny “Mouse” Merz."], [285.5, 299.15, "Mouse was highly respected by officers and enlisted alike, with a humble,\nmodest personality, great humor, and exceptional skill as a naval aviator."], [299.5, 307.15, "He was the Combat Aircrew 5 Patrol Plane Commander\nfor a very short time following our first deployment until the crash."], [307.45, 322.43, "When we deployed in 1979, the cause was still unclear—and is still debated 48 years later.\nIt remained very raw in 1979, and is a painful memory to this day."]], "ep02": [[3.2, 11.35, "Probably the most strategic military choke points on the planet include\nthe Straits of Gibraltar, the Panama Canal, the Suez Canal,"], [11.6, 18.05, "and the Straits of Hormuz—which is in the news daily\nas I write this account in the summer and fall of 2026."], [18.85, 29.95, "Though not a choke point, the tiny Pacific atoll of Midway Island\nwas unquestionably the turning point against Japan in World War II."], [30.75, 37.9, "Oddly enough, the square mileage of Gibraltar and Midway\nare almost identical at 2.5 square miles."], [38.45, 44.65, "But the consequences of who held these small areas of the earth\nwere absolutely huge in their strategic value."], [46.49, 53.79, "If a ranking was conducted of all-time most strategic choke points\nin the history of warfare, my vote would be the Straits of Gibraltar."], [54.19, 62.74, "Known in antiquity as the “Pillars of Hercules,” dating back to circa 200 B.C.\nand the three Punic Wars between Rome and Carthage,"], [62.99, 70.54, "whoever controlled the Straits of Gibraltar controlled the economic and military\nlifeblood of Southern Europe, North Africa, and the Middle East."], [70.99, 84.84, "Centuries later, Spain controlled the Straits for 242 years beginning in 1462,\nuntil 1704 when the Brits took the Rock and control of the Straits."], [85.39, 92.54, "They successfully defended it from numerous Spanish attempts to take it back,\nand today it remains a British Overseas Territory."], [93.14, 103.49, "The Straits had tremendous strategic value as the gateway to the Med during\nWorld War I and World War II, serving as Gen. Eisenhower's headquarters."], [105.33, 115.98, "As late as 1979 and beyond, the animosity between Great Britain and Spain\nwas still smoldering. Stay with me—I'm going somewhere with this."], [116.48, 125.98, "In 1939, the Spanish Civil War concluded and Francisco Franco\nwas appointed Generalissimo, or Supreme Commander of Spain."], [126.63, 134.03, "Franco was aligned with Hitler, yet managed to stay out of World War II\ndespite Hitler's immense pressure to join forces."], [134.58, 149.03, "Known as the “Generalissimo who wouldn't die,” Franco inherited Spain's searing\nresentment over Britain's possession of that 2.6-square-mile tip of Spain."], [151.07, 156.42, "Franco ruled Spain for 36 years until his death in 1975."], [156.87, 170.27, "In the late '60s, he slammed the gates closed on the one road into Gibraltar\nand banned landings in Spain for any aircraft originating from Gibraltar."], [170.82, 181.92, "Later in this account, this history severely complicated a six-day period\nduring which we flew numerous operational flights out of Gibraltar."], [182.57, 191.95, "Just recently—on July 15, 2026, four months ago—did Spain finally\nremove all barriers to transit from Spain into Gibraltar."]], "ep03": [[3.2, 9.4, "From Rota, Spain, we would fly many missions on both the Atlantic\nand Mediterranean sides of the Straits,"], [9.66, 19.48, "which required transiting the 36-mile Straits of Gibraltar numerous times\nat very low altitudes, and frequently at night or in low-visibility conditions."], [19.7, 27.2, "Since Soviet Union surface ships—and submarines whose mission success\ndepended on being invisible—had to pass through here,"], [27.35, 36.17, "the Straits of Gibraltar, which narrowed to eight miles, was a perfect place\nto locate and track the subs and fly recon flights on the surface ships."], [36.35, 43.14, "Those included Soviet AGIs—Auxiliary General Intelligence vessels,\notherwise known as trawlers."], [43.35, 50.5, "We would gain intel on the trawlers who, of course, were gaining intel\non our operations. Guess that's fair enough?"], [50.75, 59.69, "On the north side, in Europe, attached to the tip of Spain,\nis the Rock of Gibraltar rising to 1,398 feet above sea level."], [59.95, 70.55, "Eight miles to the south, in North Africa, across the Straits of Gibraltar,\nis another large rock—known as Jebel Musa in Morocco—rising to 2,762 feet."], [72.4, 83.51, "P-3s were designed to operate at altitudes up to 31,000 feet, and as low as\n200 feet above the water when tracking Soviet subs—also known as Ivan—"], [83.7, 93.36, "or rigging, reconnaissance and intelligence gathering, on Ivan's warships,\nas well as their commercial ships that could be wolves in sheep's clothing."], [93.65, 106.11, "Obviously, with Jebel Musa's peak at 2,762 feet, flying lower than 2,762 feet\nin a very small airspace like the Straits of Gibraltar has an inherent risk."], [106.4, 113.28, "That risk increases in low visibility caused by fog,\nlow clouds, or at night."], [113.55, 125.75, "Prior to deploying to the Med, we had area briefs from our safety department that\nincluded a fateful flight by VP-44—the Golden Pelicans—also based at NAS Brunswick."], [130.4, 135.75, "Big rocks have a 100 percent win rate in collisions with aircraft."], [136.05, 147.32, "On the morning of June 3, 1972, a VP-44 crew of 14 crew members\ndeparted Rota for Naval Air Station Souda Bay, in Crete, Greece."], [147.6, 157.08, "They were tasked to fly a routine locator intelligence-gathering flight,\nrigging commercial shipping and warships—logging their course and speed,"], [157.3, 167.97, "and low-altitude 200-foot flybys taking photos with handheld cameras as well as\nthe aircraft's belly camera. They began their search in the Straits of Gibraltar area."], [168.25, 175.48, "They were operating in instrument conditions—meaning in and out of clouds\nwith little to no horizontal or vertical visibility."], [175.75, 187.35, "Again, stating the obvious: if you can't see and avoid high terrain, it was\nimperative to have a very accurate navigation plot to stay well clear of terrain."], [187.6, 201.5, "This was about 15 years before GPS navigation was operational, and navigation—\nespecially at high speeds—was infinitely more complicated and dependent on the navigator."], [203.36, 213.58, "About one hour into the flight, they impacted Mount Jebel Musa at an altitude\nof 2,600 feet—or just 162 feet below its peak. All 14 crew members were killed instantly."], [213.86, 224.59, "A combination of low visibility, inadequate navigation systems, and some level\nof human error relating to navigation were determined to be the causal factors."], [224.86, 234.81, "A plaque in the Memorial Garden at the Brunswick Naval Air Museum\nis dedicated to those who lost their lives in the accident."]], "ep04": [[3.2, 9.16, "On October 8th, we began a series of operational flights\nthat were planned to flow as follows:"], [9.35, 17.06, "Op 1: depart Rota and fly an operational patrol\nthat terminated at Naval Air Station Sigonella, Italy."], [17.25, 25.02, "Op 2: depart Sigonella and fly an operational patrol\nthat terminated at Gibraltar, with a day off in Gibraltar."], [25.2, 33.03, "Op 3: depart Gibraltar and fly an operational patrol\nthat terminated at Sigonella, with a day off in Sigonella."], [33.2, 40.76, "Op 4: depart Sigonella and fly an operational patrol\nthat terminated back at Naval Air Station Rota, Spain."], [41.35, 48.33, "Why all the back and forth transiting the Med?\nGeneralissimo Franco's missive was reaching beyond the grave."], [48.73, 58.85, "We were absolutely prohibited from landing back in Rota if our flight\noriginated in Gibraltar, due to the late Generalissimo's decree. This gets sticky later."], [59.1, 64.85, "What follows are the entries from a journal I kept during this deployment,\nalong with elaborating comments."], [66.7, 72.13, "Journal entry, October 8th:\nOperational transit to Sigonella, Italy."], [72.35, 84.88, "Located the Ladoga, a ship of interest, continued to the Bay of Hammamet off\nnortheastern Tunisia, located three Soviet ships in anchorage, and terminated at Sigonella."], [85.1, 90.88, "Flew very close to Algerian airspace and Tunisia."], [91.1, 98.12, "We stayed in the Total Hotel, 30 minutes from base—the bus ride was\na real experience. 7.5 hours flight time."], [98.4, 103.88, "Comments and clarification:\nAlgeria was closely aligned with the Soviet Union."], [104.1, 116.46, "These patrols near Algerian and Libyan territorial waters were specially coded “Ruby Hunters,”\nflown under strict PARPRO rules and monitored in the Pentagon by the Joint Staff ops cell."], [116.7, 126.61, "It was not unusual to fly right up to the 12-nautical-mile limit—called hemstitching,\nwhich we did—and be tracked by Soviet fire-control radars, which we were."], [126.85, 133.2, "And about that bus ride: my first experience in Italian traffic—\nwhich was scarier than the flights!"], [135.06, 142.6, "Journal entry, October 9th: Operational transit toward Gibraltar.\nWe located the same boats as before, flying on three-engine max range—"], [142.81, 151.04, "since on long transits, to conserve fuel,\nwe would shut down the #1 engine for fuel conservation."], [151.26, 162.81, "About 100 miles from Gibraltar, we attempted to start the #1 engine.\nIt came out of feather very quickly, and the RPM gauge was passing through 40 percent."], [163.06, 172.88, "The flight engineer had already pushed the feather button in, and I called for feather—\nstarting emergency shutdown procedures. We did not have NTS action."], [173.11, 178.48, "He thought we had a decouple; I wasn't sure.\nHe wanted to restart it, but I said no."], [178.71, 186.43, "We attempted to go to Rota and ended up in moderate turbulence\nin a small storm cell, and I turned 180 degrees to get out of it."], [186.66, 192.81, "After determining that we had sufficient fuel,\nwe headed back to Naval Air Station Sigonella and made a three-engine landing."], [194.65, 203.92, "Once on deck in Sigonella, we couldn't get rooms anywhere, so we ended up\nin a no-contract hotel two and a half hours from base and took the ride."], [204.2, 211.82, "The next day, maintenance checked the NTS bracket\nand blamed the problem on low prop fluid."], [212.1, 218.13, "That second night in Sigonella, we could only get a hotel\nthree and a half hours away, and we had an 0100 preflight."], [218.4, 230.3, "So rather than travel seven hours round-trip to a motel, we borrowed mattresses and\nslept on the airplane—Mad Jack and I slept in the CO and XO's bunks. 8.2 hours."], [232.15, 242.54, "Comments and clarification: After a discussion with my co-pilot and flight engineer,\nI decided that another attempt to restart the engine was very risky."], [242.8, 256.67, "Without NTS—negative torque sensing—action on the restart, it was essential to get the\nengine and prop shut down quickly, as it turned out to be low prop oil."], [256.95, 268.02, "With a loss of controlling prop oil during restart, the prop could accelerate to a\nmassive overspeed causing severe vibrations and loss of directional control—"], [268.25, 277.84, "with very real potential for the prop to depart the airplane, causing catastrophic\ndamage and possibly loss of the aircraft. I wasn't about to restart it."], [278.15, 291.59, "In an emergency situation, it was decision time. Given Gibraltar's short runway,\nhaving never landed there before, and zero P-3 maintenance there, we had to divert."], [291.85, 305.54, "Weather toward Rota was very sketchy and our radar was unreliable, so I decided\nour best option was to return to Sigonella—about a three-hour transit."], [305.8, 316.13, "While three-engine landings were not uncommon, they were still emergency landings\nrequiring heightened attention to every detail—complicated by nighttime and fatigue."]], "ep05": [[3.0, 5.55, "Journal Entry — October 11, 1979."], [5.9, 14.6, "Flew in the Bay of Hammamet and located 2 AGIs\n(Soviet intelligence trawlers) tied up to two other ships."], [14.95, 19.6, "Transited to Gibraltar and shot the most unusual approach of my life."], [20.0, 31.4, "At 1 mile from touchdown, the angle of the prohibited airspace boundary\nreduced the buffer zone to a mere 400 meters (1,312')."], [31.75, 35.0, "This precluded a straight-in approach to Runway 27."], [35.22, 46.2, "So our final approach was south—left of centerline—flown directly at the Rock\ndescending to 500' until 1 mile from the runway."], [46.6, 53.0, "At that point, we executed a hard right turn followed by a hard left turn\nwhile descending to touchdown."], [53.38, 63.4, "There were no minimums, and the runway was only 6,000' long—\nbeginning in water and ending in water, with no overrun pavement."], [63.8, 67.7, "Gibraltar Rock tour was outstanding. 5.8 hours."], [69.77, 77.55, "Prior to departing for this adventurous few days, we did considerable planning\nspecifically for the approach and landing at Gibraltar."], [77.92, 89.57, "Our DoD-issued approach plates (charts) were almost exclusively for military bases,\nwith sets for the continental U.S. and various areas of the globe."], [90.12, 93.82, "Bottom line: we had no military approach plates for Gibraltar."], [94.27, 106.07, "Someone in the flight department obtained copies of the Gibraltar approach plates\navailable to commercial airline pilots—indispensable, though in a very different format."], [106.57, 118.07, "We researched all available info regarding Gib and spent a lot of time\nprior to and during the trip studying those approach plates."], [119.82, 134.82, "One note on the plate read in bold type: “Due to wind currents around The Rock,\napproaches to Runway 27 may incur unpredicted moderate, severe, or EXTREME turbulence.”"], [135.32, 146.47, "I had encountered moderate and severe turbulence—\nbut hadn't even heard of “extreme” turbulence, and wanted no part of it."], [146.92, 158.3, "FAA Definition of Extreme Turbulence: Turbulence in which the aircraft is violently\ntossed about and is practically impossible to control. It may cause structural damage."], [160.12, 173.22, "Strict written procedures governed westerly landings on Runway 27 to avoid\na Spanish prohibited area just 400 meters north of the final approach course."], [173.57, 183.07, "400 meters is covered in about 6 seconds at 150 mph ground speed—\nor less with a tailwind or strong left-to-right crosswind."], [183.5, 194.67, "There are only 11 small prohibited areas in the continental U.S., over areas like\nthe White House and Capitol, top-secret bases, and former presidents' residences."], [195.04, 207.07, "Violating them likely brings an armed fighter intercept—and with a really good story\nat the hearing, you might get by with ONLY the loss of your pilot's license."], [207.42, 217.96, "Knowing the Spanish still had a big burr under their saddle from the Generalissimo's days,\nI wasn't interested in violating that airspace and interrupting an Ambassador's dinner."], [224.43, 236.73, "I noted in my journal that we flew right toward the Rock descending to 500' above the water,\nwhile the Rock rose nearly 1,400' above sea level."], [237.13, 248.11, "It was a relatively clear day with good visibility, yet still an eerie feeling—\nand of course the VP-44 disaster was in the back of my mind."], [248.53, 256.73, "Today's modern commercial jets and even smaller sport airplanes have technology\nthat wasn't even a pipe dream 48 years ago."], [257.13, 271.51, "EGPWS (Enhanced Ground Proximity Warning System) includes a database of almost\nthe entire earth's terrain altitude and tall structures like towers and skyscrapers."], [271.91, 280.38, "EGPWS alerts pilots with visual cues and automated verbal warnings\nwhen in proximity to dangerous terrain or structures."], [280.88, 282.17, "We had none of that."], [286.49, 294.69, "That approach left a lasting impression—I'm pretty sure I had a tight grip\non the yoke and didn't take my hands off the throttles."], [295.14, 308.74, "Jets climb and fly faster, but the P-3 had superior lateral stability and instant\npower response for a go-around, without jet engine spool-up lag."], [309.19, 322.53, "And on shorter runways, transitioning 4 big props from forward to reverse thrust\ncreated massive drag, quick reverse response, and a much shorter rollout."]], "vig01": [[3.0, 14.9, "In October 1979, Lt. Riley Joe Gladden was preparing to land 60 tons of U.S. Navy\nLockheed P-3B Orion—carrying 12 crew members—onto one of Earth's strangest runways:"], [15.1, 20.77, "Runway 27 at the Rock of Gibraltar."], [21.0, 32.19, "The strip was only 6,000 feet long, chopped off at both ends by deep ocean water,\nand tucked right under a sheer 1,398-foot wall of solid limestone."], [32.45, 47.14, "On the British commercial approach chart, one warning jumped off the page: approaches\nto Runway 27 may incur unpredicted moderate, severe, or EXTREME turbulence."], [47.4, 55.41, "Pilots don't throw the word “extreme” around lightly.\nThe FAA grades turbulence on four official levels:"], [55.6, 68.71, "Light, where your soda barely ripples; Moderate, where you strain against your belt;\nSevere, where sudden G-forces toss loose gear and the plane momentarily defies control;"], [68.95, 79.63, "and Extreme—where an aircraft is violently tossed about,\npractically impossible to control, and may suffer permanent structural damage."], [79.9, 90.35, "Which raises a physics puzzle: sea-level air weighs barely 1.2 kg per cubic meter—\nalmost 800 times lighter than water."], [90.6, 98.75, "How can invisible air blowing past a stationary rock pack enough punch\nto bend or break a 60-ton aluminum warplane?"], [100.42, 113.74, "Aerodynamicists start with a surprising rule: in physics, air and water are both\nfluids, governed by the exact same equations of motion—the Navier-Stokes equations."], [113.97, 123.19, "Watch what happens in a flow channel when smooth, layered—or laminar—fluid\nglides past a streamlined airplane wing."], [123.42, 136.65, "Because the wing tapers gently, the thin surface layer—the boundary layer—stays\nneatly attached all the way off the tail, leaving almost zero wake behind it."], [136.92, 145.91, "Now swap that smooth wing for a bluff, sharp-edged obstacle—\nlike a river boulder, or a 1,400-foot vertical cliff."], [146.17, 154.1, "As fluid slams into the front face, it squeezes upward over the top,\naccelerating sharply across the narrow crest."], [154.37, 167.57, "At that razor-sharp corner, momentum carries the stream straight out into space:\nthe boundary layer tears loose from the rock—an event called flow separation."], [167.82, 182.45, "Behind the cliff, high-speed air curls violently downward into the low-pressure void,\nrolling up into swirling whirlpools called eddy currents and vortex streets—"], [182.67, 189.87, "turning the entire downwind region into a churning washing machine of rotating fluid."], [191.52, 202.08, "In fact, the Rock of Gibraltar was so notorious for wrecking early airplanes that\nit sparked one of the first mountain wind-tunnel experiments in aviation history."], [202.32, 222.58, "In 1929, British researchers J.H. Field and H. Warden at the National Physical Lab\ncarved an exact 1:5,000 scale model of Gibraltar and bolted it inside a wind tunnel."], [222.82, 240.07, "Using tiny silk thread flags and white smoke filaments, they mapped giant corkscrew\nvortices—and proved their map was real by flying balloons and kites off the actual Rock!"], [240.32, 252.26, "In 1977 and '78—just one year before Grandpa Joe landed there—\nBritish Met Office engineers repeated those wind-tunnel tests with modern sensors."], [252.52, 264.85, "Watch our Computational Fluid Dynamics simulation over Gibraltar's real profile\nwhen brisk easterly Levanter winds strike the sheer eastern cliff:"], [265.07, 272.0, "First, wind accelerates up and over the jagged crest\nat up to 1.5 times its normal speed."], [272.22, 285.09, "Second, separating off the ridge, it plunges down the western slope in 2,000+ ft/min\ndowndrafts, curling into horizontal barrel-rolling cylinders called lee rotors."], [285.32, 298.82, "And third, right across Runway 27's glidepath, those rotors create severe wind shear—\nflipping a 25-knot headwind into a 25-knot tailwind and robbing a wing of lift!"], [300.47, 306.76, "So how does hitting one of those invisible rotors\nactually cause structural damage to an airplane?"], [306.97, 320.68, "Inside the P-3 Orion's 99-foot wing is an aluminum skeleton called the wing box:\nfront and rear I-beam spars connected by ribs and thousands of flush rivets."], [320.92, 328.47, "In calm 1-G flight, those spars flex slightly upward\nto hold up 60 tons of airplane."], [328.72, 336.42, "Wing lift depends heavily on Angle of Attack—\nthe angle between the wing chord and the oncoming air."], [336.67, 345.8, "Now imagine flying at over 200 knots out of a rising eddy and slamming,\nin a fifth of a second, straight into a descending column of air."], [346.02, 355.83, "Even though the nose hasn't moved, the relative wind tilts abruptly,\nspiking the wing's Angle of Attack instantaneously."], [356.07, 374.79, "Lift can spike to +3 G's or slam to -1.5 G's—hitting those aluminum spars with\nnearly 200 tons of upward punch, then yanking downward with 90 tons a heartbeat later!"], [375.02, 390.89, "Exceed the design limit load, and metal yields: flush rivets shear, aluminum skins\nwrinkle, engine mounts twist, or a main spar cracks—like bending a paperclip!"], [391.12, 404.62, "That's why pilots use an engineering shield on the V-n flight envelope diagram\ncalled maneuvering—or rough-air penetration—speed, Va."], [404.87, 411.16, "Fly too fast into extreme turbulence, and a monster gust\nbends the wing past its structural breaking point."], [411.42, 430.27, "But slow down to penetration speed first, and the wing aerodynamically stalls—\nbriefly losing grip on the air—before G-forces can ever damage the aluminum spars!"], [431.91, 451.08, "Once Riley Joe's crew slowed down and banked onto short final, one more piece of\nengineering gave their P-3 a huge edge over a jet: four Allison T56 turboprops."], [451.31, 467.46, "In a pure jet, if wind shear drops your airspeed 50 feet above the runway, you wait\n3 to 5 agonizing seconds for heavy internal compressor fans to spin up."], [467.71, 481.15, "The P-3's turboprops work completely differently: a hydraulic governor keeps all\nfour 13.5-foot propellers spinning at a constant 100% speed—1,020 RPM!"], [481.41, 494.03, "Push the power levers forward, and pressurized oil inside the prop dome twists\nall 16 giant blades to take a huge bite of air in under half a second."], [494.26, 508.43, "Even better, those four prop discs blast high-speed slipstream air straight across\nthe wing—creating instant blown-wing lift before the plane even speeds up!"], [508.66, 525.66, "And on touchdown on Gibraltar's 6,000-foot strip, lifting the throttles into reverse\npitch turns four propellers into 13-foot airbrakes—stopping 60 tons well before the sea."], [527.31, 536.51, "Want to see Gibraltar's flow separation and lee rotors with your own eyes today?\nTry two 60-second aerodynamics experiments at home."], [536.76, 549.07, "First, hold the rounded back of a spoon in a smooth stream of faucet water:\nthe boundary layer hugs the curve cleanly—just like a streamlined wing."], [549.31, 562.94, "Now hold a flat square spatula tilted edge-on into the stream: watch the water\ntear loose off the sharp edge and curl into swirling lee eddies behind the blade!"], [563.16, 586.28, "Second, stand a thick book upright in front of a box fan and probe behind the top\nedge with a tissue streamer on a pencil—watch it point backward inside the lee rotor!"], [586.51, 599.86, "And next time you talk with Grandpa Joe, ask him: what rough-air speed did CAC 5\nfly around the Rock—and how hard were his hands and feet working on short final?"]], "vig02": [[3.0, 12.42, "Look closely at the tail of Grandpa Joe's U.S. Navy Lockheed P-3B Orion,\nand one strange feature jumps out immediately:"], [12.65, 19.5, "a slender 14-foot spear sticking straight out behind the rudder\nlike a giant wasp's stinger."], [19.75, 26.31, "Crews actually called it the “stinger”—or the MAD boom,\nshort for Magnetic Anomaly Detector."], [26.55, 30.82, "Why put a 14-foot pole on the back of a 60-ton patrol plane?"], [31.05, 44.52, "Because during the Cold War, Combat Aircrew 5's primary mission was hunting submerged\nSoviet submarines—nicknamed “Ivan”—one of the hardest physics problems on Earth."], [44.75, 55.6, "Seawater absorbs radar waves, radio signals, and sunlight within a few dozen feet.\nOnce a submarine dives deep, it vanishes from radar screens and cameras."], [55.85, 64.55, "To search wide stretches of ocean, a P-3 drops floating underwater microphones\ncalled sonobuoys to listen for faint propeller and machinery sounds."], [64.8, 74.65, "Sonobuoys get you within a mile or two—but ocean temperature layers,\ncalled thermoclines, bend and scatter sound waves like funhouse mirrors."], [74.9, 90.05, "Before a crew knows a silent sub is directly underneath them, they switch to a force that\npasses straight through 1,000 feet of seawater undisturbed: Earth's magnetic field."], [91.72, 103.74, "Deep beneath our feet, churning liquid iron in Earth's outer core turns our planet\ninto a giant magnet, wrapping the oceans in smooth magnetic field lines."], [103.97, 118.07, "In the Straits of Gibraltar, Earth's field measures roughly 45,000 nanoteslas—\na tiny unit Navy sub-hunters call “gammas,” where one gamma is one-billionth of a tesla."], [118.32, 128.56, "Now slip 4,000 tons of Soviet submarine under the water.\nBecause its pressure hull is built from thick ferromagnetic steel, two things happen:"], [128.82, 145.53, "it carries permanent magnetism hammered into its hull plates in the shipyard, and Earth's\nfield induces a second magnetic field through the hull—like a bowling ball warping a trampoline."], [145.77, 151.17, "That local warp in Earth's smooth field is a magnetic anomaly."], [151.42, 163.13, "Here's the catch: light and gravity fade with distance squared—\ndouble your distance, and brightness drops by four."], [163.37, 174.15, "But every magnet has north and south poles that cancel out from far away,\nso a submarine's magnetic dipole fades with distance CUBED—the inverse-cube law!"], [174.37, 188.83, "Double your distance, and the signal drops by 2 × 2 × 2: EIGHT times weaker!\nFly ten times higher, and the signal is 1,000 times weaker!"], [189.07, 202.55, "Beyond ~1,800 feet of slant range, a sub's ripple shrinks below a fraction of a gamma—\nless than 1 part in 50,000 of Earth's field—and disappears into noise."], [202.77, 210.77, "And that is the exact reason Riley Joe had to fly his 60-ton P-3 right down on the deck—\nskimming just 200 feet above the whitecaps!"], [212.44, 223.64, "Now think about the engineering nightmare Lockheed had to solve:\nhow do you measure a magnetic whisper smaller than half a gamma..."], [223.89, 238.91, "...inside a metal airplane packed with four roaring steel turboprops, generators,\nand steel control cables blasting out thousands of gammas of magnetic noise?"], [239.14, 249.01, "Engineers solved it with three brilliant inventions.\nFirst, they used the inverse-cube law in reverse!"], [249.29, 259.55, "Mounting the sensor at the tip of a 14-foot non-magnetic fiberglass boom—with zero\nsteel bolts—pushed it behind the tailcone, slashing airplane noise hundreds of times."], [259.79, 276.87, "Second, a 9-term magnetic compensator: the pilot pitches, rolls, and yaws while coils\naround the boom generate counter-magnetic fields canceling the plane's magnetic shadow!"], [277.14, 290.69, "And third, pure quantum physics inside the stinger tip:\nthe AN/ASQ-81 optically pumped metastable helium magnetometer."], [290.94, 307.49, "Infrared light pumps helium atoms into a quantum state where their electrons precess\nlike tiny gyroscopes at ~28 cycles per second for every single gamma!"], [307.74, 316.74, "Pass over submerged steel, and that atomic wobble frequency shifts instantaneously—\ndetecting fractions of one-billionth of a tesla."], [318.42, 336.51, "Here's how all 12 members of Combat Aircrew 5 brought that physics together:\nthe 1979 P-3B arranged its five tactical consoles side by side along the left cabin wall—"], [336.72, 352.88, "Acoustic Operators SS-2 and SS-1, TACCO Mad Jack Bramer, the Navigator,\nand up forward, SS-3—who watched radar and the MAD strip-chart recorder."], [353.12, 364.78, "First, SS-1 and SS-2 track the sub on directional DIFAR sonobuoys,\nand Mad Jack vectors Riley Joe down to 200 feet over the suspected spot."], [365.02, 382.93, "At Station 3, a red ink pen traces scrolling graph paper. As the tail stinger slices\nthe sub's magnetic dome, the pen kicks sharply into a textbook S-curve dipole spike!"], [383.17, 392.8, "Instantly, SS-3 punches the mark button and shouts across the intercom:\n“MADMAN! MADMAN! MADMAN!”"], [393.02, 405.11, "At that split second, the Ordnanceman drops a MK-25 marine marker out the belly chute—\nigniting in yellow flame and thick white smoke to pin the exact ocean datum."], [405.37, 417.5, "Because sunken shipwrecks also cause magnetic spikes, Riley Joe banks hard\ninto a cloverleaf trapping pattern—looping across the smoke from intersecting headings."], [417.72, 424.47, "Each new Madman hit marches across the water,\nlocking in the moving submarine's exact depth, course, and speed."], [426.15, 438.77, "Best of all, you probably have a real 3-axis Magnetic Anomaly Detector at home!\nSmartphones and tablets have a magnetometer chip built inside to run their compass."], [439.0, 458.34, "Download a free university sensor app like phyphox and open the Magnetometer graph:\nyou'll see Earth's ~45 to 50 microtesla (50,000-gamma) field streaming live!"], [458.6, 479.34, "Tape a steel wrench underneath a wooden dining table like a hidden submarine,\nfly your phone 5 inches over the wood, and watch your own S-curve MADMAN spike!"], [479.6, 489.6, "Then repeat the pass twice as high—10 inches up—and watch the spike shrink\nnearly EIGHT times smaller: direct proof of the inverse-cube law!"], [489.85, 500.3, "Next time you see Grandpa Joe, ask him what it felt like banking 60 tons of P-3B\ninto a 200-foot cloverleaf turn when “MADMAN!” echoed through his headset!"]]};
+const player = document.getElementById("mainPlayer");
+const trackEl = document.getElementById("mainTrack");
+const capBox = document.getElementById("cinemaCaption");
+
+function activeItemId() {
+  return currentKind === "episode" ? EPISODES[currentEpIdx].id : currentVigId;
+}
+
+function isVideoFullscreen() {
+  const fs = document.fullscreenElement || document.webkitFullscreenElement;
+  return fs === player || Boolean(player.webkitDisplayingFullscreen);
+}
+
+function syncTrackAndOverlay() {
+  const id = activeItemId();
+  const nativeFs = isVideoFullscreen();
+  if (player.textTracks && player.textTracks[0]) {
+    player.textTracks[0].mode = (useCaptioned && nativeFs) ? "showing" : "hidden";
+  }
+  if (!useCaptioned || nativeFs || !id || !CAPTIONS_DATA[id]) {
+    capBox.classList.remove("visible");
+    return;
+  }
+  const t = player.currentTime;
+  const cues = CAPTIONS_DATA[id];
+  let hit = "";
+  for (let i = 0; i < cues.length; i++) {
+    if (t >= cues[i][0] && t <= cues[i][1]) {
+      hit = cues[i][2];
+      break;
+    }
+  }
+  if (hit) {
+    if (capBox.textContent !== hit) capBox.textContent = hit;
+    capBox.classList.add("visible");
+  } else {
+    capBox.classList.remove("visible");
+  }
+}
+
+function loadVideoWithSeek(src, itemId, startTime, autoplay) {
+  trackEl.src = `./captions/${itemId}.vtt`;
+  player.src = src;
+  capBox.classList.remove("visible");
+  const finishLoad = () => {
+    if (startTime > 0) {
+      try { player.currentTime = startTime; } catch (e) {}
+    }
+    syncTrackAndOverlay();
+    if (autoplay) player.play().catch(() => {});
+  };
+  if (player.readyState >= 1) {
+    finishLoad();
+  } else {
+    player.addEventListener("loadedmetadata", finishLoad, { once: true });
+  }
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r < 10 ? "0" : ""}${r}`;
+}
+
+function getMediaSrc(obj) {
+  return useCaptioned ? obj.captioned : obj.clean;
+}
+
+function renderSidebarsAndLibrary() {
+  const epList = document.getElementById("episodeList");
+  epList.innerHTML = EPISODES.map((ep, idx) => {
+    const isAct = (currentKind === "episode" && currentEpIdx === idx);
+    const hookCount = ep.hooks.length;
+    return `
+      <div class="ep-item ${isAct ? "active" : ""}" onclick="loadEpisode(${idx}, 0, true)">
+        <div class="ep-top"><span>CHAPTER ${idx + 1}</span><span>${ep.runtime}</span></div>
+        <div class="ep-name">${ep.title}</div>
+        <div class="ep-sub">${ep.desc.slice(0, 92)}...</div>
+        ${hookCount > 0 ? `<span class="ep-chip">🔬 ${hookCount} Interactive STEM Deep-Dive</span>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  const vigSide = document.getElementById("vignetteSidebarList");
+  vigSide.innerHTML = VIGNETTES.filter(v => v.ready).map(v => {
+    const isAct = (currentKind === "vignette" && currentVigId === v.id);
+    return `
+      <div class="ep-item ${isAct ? "active" : ""}" onclick="launchVignette('${v.id}', false)">
+        <div class="ep-top" style="color:var(--cyan);"><span>DEEP-DIVE</span><span>${v.runtime}</span></div>
+        <div class="ep-name">${v.title}</div>
+        <div class="ep-sub">Linked to ${v.linkedEp}</div>
+      </div>
+    `;
+  }).join("");
+
+  const libGrid = document.getElementById("libraryGrid");
+  libGrid.innerHTML = VIGNETTES.map(v => `
+    <div class="lib-card ${v.ready ? "ready" : ""}">
+      <div>
+        <span class="status-pill ${v.ready ? "status-ready" : "status-plan"}">${v.ready ? "✓ BUILT & READY TO WATCH" : "CURRICULUM PLANNED"}</span>
+        <div style="font-family:Consolas,monospace; font-size:11.5px; color:var(--gold); margin-bottom:4px;">${v.kicker}</div>
+        <h3 style="font-size:18px; margin-bottom:8px;">${v.title}</h3>
+        <p style="color:var(--text-muted); font-size:13.8px; margin-bottom:14px;">${v.desc}</p>
+      </div>
+      <div>
+        <div style="font-family:Consolas,monospace; font-size:12px; color:var(--cyan); margin-bottom:10px;">Episode Hook: ${v.linkedEp}</div>
+        ${v.ready ? `<button class="btn-explore-now" style="width:100%; padding:10px;" onclick="switchMode('episodes'); launchVignette('${v.id}', false);">▶ Watch Deep-Dive &amp; Open Home Lab</button>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function loadEpisode(idx, startTime = 0, autoplay = false) {
+  currentKind = "episode";
+  currentEpIdx = idx;
+  currentVigId = null;
+  dismissedHooks = {};
+  hideToast();
+
+  const ep = EPISODES[idx];
+  loadVideoWithSeek(getMediaSrc(ep), ep.id, startTime, autoplay);
+
+  document.getElementById("resumeBanner").classList.remove("visible");
+  document.getElementById("labGuideBox").classList.remove("visible");
+  document.getElementById("npKicker").textContent = ep.kicker + (appMode === "movie" ? "  •  CONTINUOUS MOVIE-NIGHT MODE" : "");
+  document.getElementById("npTitle").textContent = ep.title;
+  document.getElementById("npRuntime").textContent = `Runtime ${ep.runtime}`;
+  document.getElementById("npDesc").textContent = ep.desc;
+
+  const hooksBox = document.getElementById("episodeHooksBox");
+  const hooksList = document.getElementById("episodeHooksList");
+  if (ep.hooks.length > 0 && appMode !== "movie") {
+    hooksBox.style.display = "block";
+    hooksList.innerHTML = ep.hooks.map(h => {
+      const vig = VIGNETTES.find(v => v.id === h.vigId);
+      return `
+        <div class="dd-hook-row">
+          <div>
+            <div style="font-weight:700; font-size:14.5px;">${vig.title} (${vig.runtime})</div>
+            <div style="font-size:12.5px; color:var(--text-muted);">${h.label}</div>
+          </div>
+          <button class="dd-btn" onclick="launchVignette('${h.vigId}', true)">🔬 Pause Episode &amp; Explore ▸</button>
+        </div>
+      `;
+    }).join("");
+  } else {
+    hooksBox.style.display = "none";
+  }
+  renderSidebarsAndLibrary();
+}
+
+function launchVignette(vigId, saveBookmarkFromCurrent = true) {
+  const vig = VIGNETTES.find(v => v.id === vigId);
+  if (!vig || !vig.ready) return;
+
+  if (saveBookmarkFromCurrent && currentKind === "episode") {
+    bookmark = { epIdx: currentEpIdx, time: player.currentTime };
+  }
+  hideToast();
+  currentKind = "vignette";
+  currentVigId = vigId;
+
+  loadVideoWithSeek(getMediaSrc(vig), vig.id, 0, true);
+
+  document.getElementById("npKicker").textContent = vig.kicker;
+  document.getElementById("npTitle").textContent = vig.title;
+  document.getElementById("npRuntime").textContent = `Deep-Dive ${vig.runtime}`;
+  document.getElementById("npDesc").textContent = vig.desc;
+  document.getElementById("episodeHooksBox").style.display = "none";
+
+  // Populate Homeschool Lab Guide
+  document.getElementById("labConcepts").innerHTML = vig.concepts.map(c => `<li>${c}</li>`).join("");
+  document.getElementById("labExperiments").innerHTML = vig.experiments.map(e => `<li>${e}</li>`).join("");
+  document.getElementById("labGuideBox").classList.add("visible");
+
+  const banner = document.getElementById("resumeBanner");
+  if (bookmark) {
+    const ep = EPISODES[bookmark.epIdx];
+    document.getElementById("resumeText").textContent = `Paused "${ep.title}" at ${fmtTime(bookmark.time)} — Auto-resumes when finished`;
+    banner.classList.add("visible");
+  } else {
+    banner.classList.remove("visible");
+  }
+  renderSidebarsAndLibrary();
+}
+
+function returnToBookmarkedEpisode() {
+  if (!bookmark) {
+    loadEpisode(0, 0, false);
+    return;
+  }
+  const { epIdx, time } = bookmark;
+  bookmark = null;
+  const resumeAt = Math.max(0, time - 1.5);
+  loadEpisode(epIdx, resumeAt, true);
+  // Suppress immediate re-popup at that same second
+  EPISODES[epIdx].hooks.forEach(h => {
+    if (time >= h.start - 3 && time <= h.end + 5) {
+      dismissedHooks[h.vigId] = true;
+    }
+  });
+}
+
+function showToastForVig(vigId) {
+  const vig = VIGNETTES.find(v => v.id === vigId);
+  if (!vig) return;
+  activeToastVigId = vigId;
+  document.getElementById("toastKicker").textContent = `🔬 EXPLORE DEEP-DIVE (${vig.runtime})`;
+  document.getElementById("toastTitle").textContent = vig.title;
+  document.getElementById("explorerToast").classList.add("show");
+}
+
+function hideToast() {
+  activeToastVigId = null;
+  document.getElementById("explorerToast").classList.remove("show");
+}
+
+function dismissToast() {
+  if (activeToastVigId) dismissedHooks[activeToastVigId] = true;
+  hideToast();
+}
+
+function launchActiveToastVignette() {
+  if (activeToastVigId) launchVignette(activeToastVigId, true);
+}
+
+player.addEventListener("timeupdate", () => {
+  syncTrackAndOverlay();
+  if (currentKind !== "episode" || appMode === "movie") return;
+  const ep = EPISODES[currentEpIdx];
+  const t = player.currentTime;
+  let matched = null;
+  for (const h of ep.hooks) {
+    if (t >= h.start && t <= h.end && !dismissedHooks[h.vigId]) {
+      matched = h.vigId;
+      break;
+    }
+  }
+  if (matched && activeToastVigId !== matched) {
+    showToastForVig(matched);
+  } else if (!matched && activeToastVigId) {
+    hideToast();
+  }
+});
+
+player.addEventListener("ended", () => {
+  if (currentKind === "vignette" && bookmark) {
+    returnToBookmarkedEpisode();
+  } else if (currentKind === "episode" && appMode === "movie") {
+    if (currentEpIdx + 1 < EPISODES.length) {
+      loadEpisode(currentEpIdx + 1, 0, true);
+    }
+  }
+});
+
+function toggleCaptions() {
+  useCaptioned = document.getElementById("captionToggle").checked;
+  syncTrackAndOverlay();
+}
+document.addEventListener("fullscreenchange", syncTrackAndOverlay);
+document.addEventListener("webkitfullscreenchange", syncTrackAndOverlay);
+player.addEventListener("webkitbeginfullscreen", syncTrackAndOverlay);
+player.addEventListener("webkitendfullscreen", syncTrackAndOverlay);
+player.addEventListener("seeked", syncTrackAndOverlay);
+
+function switchMode(mode) {
+  appMode = mode;
+  document.getElementById("tabEpisodes").classList.toggle("active", mode === "episodes");
+  document.getElementById("tabLibrary").classList.toggle("active", mode === "library");
+  document.getElementById("tabMovie").classList.toggle("active", mode === "movie");
+
+  if (mode === "library") {
+    player.pause();
+    document.getElementById("theaterView").style.display = "none";
+    document.getElementById("libraryView").classList.add("visible");
+  } else {
+    document.getElementById("theaterView").style.display = "grid";
+    document.getElementById("libraryView").classList.remove("visible");
+    if (mode === "movie") {
+      bookmark = null;
+      loadEpisode(0, 0, true);
+    } else if (currentKind === "episode") {
+      loadEpisode(currentEpIdx, player.currentTime, false);
+    }
+  }
+}
+
+// Initialize on Chapter I ("Join the Navy, See the World"), or honor ?ep=1..5 / ?vig=vig01..vig02
+(function initFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const qVig = params.get("vig");
+  const qEp = parseInt(params.get("ep") || "1", 10);
+  if (qVig && VIGNETTES.some(v => v.id === qVig && v.ready)) {
+    loadEpisode(0, 0, false);
+    launchVignette(qVig, false);
+  } else if (!isNaN(qEp) && qEp >= 1 && qEp <= EPISODES.length) {
+    loadEpisode(qEp - 1, 0, false);
+  } else {
+    loadEpisode(0, 0, false);
+  }
+})();
+</script>
+</body>
+</html>
