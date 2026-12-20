@@ -470,19 +470,10 @@
         <button class="resume-btn" onclick="returnToBookmarkedEpisode()">↩ Return &amp; Resume Episode</button>
       </div>
 
-      <!-- 16:9 Video Player + Non-Intrusive Top-Right Explorer Callout -->
+      <!-- 16:9 Video Player (Clean, Uninterrupted Cinema Stage — Zero Popups) -->
       <div class="video-stage">
         <video id="mainPlayer" controls playsinline preload="metadata"><track id="mainTrack" kind="captions" srclang="en" label="English" /></video>
         <div id="cinemaCaption" class="cinema-caption"></div>
-        <div id="explorerToast" class="explorer-toast">
-          <div class="toast-kicker" id="toastKicker">🔬 EXPLORE AEROSPACE DEEP-DIVE</div>
-          <div class="toast-title" id="toastTitle">Deep-Dive Title</div>
-          <div class="toast-sub" id="toastSub">Pause this episode right here, explore the technical science &amp; at-home lab, and auto-resume right where you left off.</div>
-          <div class="toast-actions">
-            <button class="btn-explore-now" onclick="launchActiveToastVignette()">Explore Deep-Dive ▸</button>
-            <button class="btn-dismiss" onclick="dismissToast()">Keep Watching</button>
-          </div>
-        </div>
       </div>
 
       <!-- Now Playing Details & Study Drawer -->
@@ -531,7 +522,7 @@
   <!-- EXPLORER LIBRARY VIEW -->
   <div id="libraryView" class="library-view">
     <h2 style="font-size:26px; margin-bottom:6px;">Inside the Cold War Sub-Hunter: Lockheed P-3B Orion Explorer Curriculum</h2>
-    <p style="color:var(--text-muted); max-width:980px;">Each deep-dive vignette can be launched standalone below for homeschool STEM lessons, or triggered mid-episode with seamless bookmark pause-and-resume.</p>
+    <p style="color:var(--text-muted); max-width:980px;">Each deep-dive vignette can be launched standalone below for homeschool STEM lessons, or opened anytime from the drawer below an episode with seamless bookmark pause-and-resume.</p>
     <div class="lib-grid" id="libraryGrid"></div>
   </div>
 </div>
@@ -547,8 +538,8 @@ const EPISODES = [
     captioned: "./videos/ep01_v4.mp4",
     clean: "./videos/ep01_v4.mp4",
     hooks: [
-      { start: 144, end: 160, vigId: "vig05", label: "Trigger @ 2:24 — Meet All 12 Crew Stations & 26-Year-Old Dual Command Aboard CAC 5" },
-      { start: 168, end: 184, vigId: "vig02", label: "Trigger @ 2:48 — How the P-3's Tail MAD Boom Hunts Submerged Soviet Submarines" }
+      { vigId: "vig05", label: "Related STEM Topic — Meet All 12 Crew Stations & 26-Year-Old Dual Command Aboard CAC 5" },
+      { vigId: "vig02", label: "Related STEM Topic — How the P-3's Tail MAD Boom Hunts Submerged Soviet Submarines" }
     ]
   },
   {
@@ -570,9 +561,9 @@ const EPISODES = [
     captioned: "./videos/ep03_v1.mp4",
     clean: "./videos/ep03_v1.mp4",
     hooks: [
-      { start: 28, end: 44, vigId: "vig03", label: "Trigger @ 0:28 — Sonobuoys, Ocean Thermoclines & Reading Acoustic 'Waterfall Grams'" },
-      { start: 72, end: 88, vigId: "vig02", label: "Trigger @ 1:12 — Why Tracking Subs with the MAD Boom Forces a P-3 Down to 200 Feet" },
-      { start: 178, end: 194, vigId: "vig07", label: "Trigger @ 2:58 — Navigating an 8-Mile Strait at 300 Knots 15 Years Before Operational GPS" }
+      { vigId: "vig03", label: "Related STEM Topic — Sonobuoys, Ocean Thermoclines & Reading Acoustic 'Waterfall Grams'" },
+      { vigId: "vig02", label: "Related STEM Topic — Why Tracking Subs with the MAD Boom Forces a P-3 Down to 200 Feet" },
+      { vigId: "vig07", label: "Related STEM Topic — Navigating an 8-Mile Strait at 300 Knots 15 Years Before Operational GPS" }
     ]
   },
   {
@@ -584,8 +575,8 @@ const EPISODES = [
     captioned: "./videos/ep04_v1.mp4",
     clean: "./videos/ep04_v1.mp4",
     hooks: [
-      { start: 98, end: 114, vigId: "vig04", label: "Trigger @ 1:38 — The P-3B Cold War Mission: Sub Barriers, 200-Ft AGI Rigging & 12-Mile Hemstitching" },
-      { start: 206, end: 222, vigId: "vig06", label: "Trigger @ 3:26 — A Day in the Life on a 12-Hour Patrol: 0100 Preflight, 3-Engine Loiter & Bunks" }
+      { vigId: "vig04", label: "Related STEM Topic — The P-3B Cold War Mission: Sub Barriers, 200-Ft AGI Rigging & 12-Mile Hemstitching" },
+      { vigId: "vig06", label: "Related STEM Topic — A Day in the Life on a 12-Hour Patrol: 0100 Preflight, 3-Engine Loiter & Bunks" }
     ]
   },
   {
@@ -597,7 +588,7 @@ const EPISODES = [
     captioned: "./videos/ep05_v5.mp4",
     clean: "./videos/ep05_v5.mp4",
     hooks: [
-      { start: 150, end: 168, vigId: "vig01", label: "Trigger @ 2:30 — The Physics of 'The Rock': Wind Tunnels, CFD Lee Rotors, Wing Stress & 4 Big Props" }
+      { vigId: "vig01", label: "Related STEM Topic — The Physics of 'The Rock': Wind Tunnels, CFD Lee Rotors, Wing Stress & 4 Big Props" }
     ]
   },
   {
@@ -619,8 +610,8 @@ const EPISODES = [
     captioned: "./videos/ep07_v2.mp4",
     clean: "./videos/ep07_v2.mp4",
     hooks: [
-      { start: 180, end: 198, vigId: "vig05", label: "Trigger @ 3:00 — Dual Command Under Pressure: TACCO Mission Goals vs. PPC Safety-of-Flight Authority" },
-      { start: 224, end: 242, vigId: "vig06", label: "Trigger @ 3:44 — Why Feathering Engine #1 Stretches a Turbine Patrol Plane's Fuel Range" }
+      { vigId: "vig05", label: "Related STEM Topic — Dual Command Under Pressure: TACCO Mission Goals vs. PPC Safety-of-Flight Authority" },
+      { vigId: "vig06", label: "Related STEM Topic — Why Feathering Engine #1 Stretches a Turbine Patrol Plane's Fuel Range" }
     ]
   },
   {
@@ -632,7 +623,8 @@ const EPISODES = [
     captioned: "./videos/ep08_v2.mp4",
     clean: "./videos/ep08_v2.mp4",
     hooks: [
-      { start: 140, end: 158, vigId: "vig06", label: "Trigger @ 2:20 — 12-Hour Patrol Logistics & Emergency International 'Cadillac Chit' Fuel Vouchers" }
+      { vigId: "vig06", label: "Related STEM Topic — 12-Hour Patrol Logistics & Emergency International 'Cadillac Chit' Fuel Vouchers" },
+      { vigId: "vig07", label: "Related STEM Topic — Pre-GPS Blind Navigation: Why Stopwatch-Timed ADF Needles Swing ±30° in Storms" }
     ]
   },
   {
@@ -644,7 +636,7 @@ const EPISODES = [
     captioned: "./videos/ep09_v1.mp4",
     clean: "./videos/ep09_v1.mp4",
     hooks: [
-      { start: 105, end: 125, vigId: "vig05", label: "Trigger @ 1:45 — Command Culture & Safety of Flight: Inside Skipper Tom Hall's Leadership" }
+      { vigId: "vig05", label: "Related STEM Topic — Command Culture & Safety of Flight: Inside Skipper Tom Hall's Leadership" }
     ]
   },
   {
@@ -676,7 +668,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #1  •  FLUID DYNAMICS & STRUCTURES  •  10m 03s",
     title: "The Physics of 'The Rock': Wind Tunnels, CFD Lee Rotors, Wing-Spar G-Loads & Four Big Props",
     runtime: "10:03",
-    linkedEp: "Episode 5 (T=2:30)",
+    linkedEp: "Chapter V: The Rock",
     desc: "How can invisible sea-level air (800× lighter than water) slam a 60-ton P-3B Orion hard enough to bend aluminum wing spars? Explore 2D Navier-Stokes CFD airflow simulations, the 1929 & 1977 1:5,000 Gibraltar smoke wind tunnels, V-n maneuvering speed (Va), and constant-speed 1,020 RPM Hamilton Standard propellers.",
     captioned: "./videos/vig01_v3.mp4",
     clean: "./videos/vig01_v3.mp4",
@@ -698,7 +690,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #2  •  GEOMAGNETISM & QUANTUM ASW SENSORS  •  8m 23s",
     title: "The Stinger: How the P-3 Orion's Tail MAD Boom Hunts Invisible Submarines",
     runtime: "8:23",
-    linkedEp: "Episode 1 (T=2:48) & Episode 3 (T=1:12)",
+    linkedEp: "Chapters I & III",
     desc: "Why seawater blocks radar and bends sonar, how 4,000 tons of steel submarine warps Earth's 45,000-gamma magnetic field, why the brutal 1/r³ Inverse-Cube Law forced Grandpa Joe down to 200 feet, and how quantum optically-pumped helium atoms inside a 14-foot fiberglass tail boom trigger a 'MADMAN!' cloverleaf trap.",
     captioned: "./videos/vig02_v2.mp4",
     clean: "./videos/vig02_v2.mp4",
@@ -720,7 +712,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #3  •  OCEAN ACOUSTICS & SIGNAL PROCESSING  •  6m 28s",
     title: "Ears Under the Ocean: Sonobuoys, Thermoclines & Reading 'Waterfall Grams'",
     runtime: "6:28",
-    linkedEp: "Episode 3 (T=0:28)",
+    linkedEp: "Chapter III: Big Rocks Always Win",
     desc: "How do you search a million square miles of ocean when a tail MAD boom reaches only 1,500 feet? Explore the P-3B's 48 pressurized CAD launch tubes, 1,500 m/s underwater sound propagation, Snell's Law thermocline shadow zones, directional SSQ-53 DIFAR compass triangulation, and reading Soviet submarine propeller blade-rate harmonics on AN/AQA-7 waterfall 'grams.'",
     captioned: "./videos/vig03_v1.mp4",
     clean: "./videos/vig03_v1.mp4",
@@ -742,7 +734,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #4  •  COLD WAR MARITIME RECONNAISSANCE  •  5m 40s",
     title: "The P-3B Mission: Sub-Hunting, 'Rigging' Spy Trawlers & 12-Mile Hemstitching",
     runtime: "5:40",
-    linkedEp: "Episode 4 (T=1:38) & Episode 1",
+    linkedEp: "Chapters I & IV",
     desc: "Inside VP-8's three nerve-testing 1979 Mediterranean missions against the Soviet 5th Eskadra: guarding Gibraltar's two-layer salinity conveyor belt with 24/7 sonobuoy barriers, thundering past disguised Soviet AGI spy trawlers like the 'Ladoga' at 200 feet, and flying Pentagon-monitored PARPRO 'Ruby Hunter' tracks along hostile 12.0-nautical-mile borders.",
     captioned: "./videos/vig04_v1.mp4",
     clean: "./videos/vig04_v1.mp4",
@@ -764,7 +756,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #5  •  CREW ARCHITECTURE & LEADERSHIP  •  5m 47s",
     title: "Twelve Men in an Aluminum Tube: Every Crew Role & Dual Command on CAC 5",
     runtime: "5:47",
-    linkedEp: "Episode 1 (T=2:24), Episode 7 (T=3:00) & Episode 9 (T=1:45)",
+    linkedEp: "Chapters I, VII & IX",
     desc: "Walk nose-to-tail through 116-foot-10-inch P-3B LC-82 (BuNo 152759)—led in 1979 by two 26-year-old officers! Discover why the U.S. Navy split command between Mission Commander/TACCO (Mad Jack) and Patrol Plane Commander (Riley Joe), how the center-seat Flight Engineer saved the airplane on October 9, and how all 12 specialists operated as one brain.",
     captioned: "./videos/vig05_v1.mp4",
     clean: "./videos/vig05_v1.mp4",
@@ -786,7 +778,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #6  •  THERMODYNAMICS & PATROL ENDURANCE  •  5m 35s",
     title: "A Day in the Life on a 12-Hour Patrol: 0100 Preflight, Loiter Shutdowns & Bunks",
     runtime: "5:35",
-    linkedEp: "Episode 4 (T=3:26), Episode 7 (T=3:44), Episode 8 (T=2:20) & Episode 10 (T=1:36)",
+    linkedEp: "Chapters IV, VII, VIII & X",
     desc: "From 0100 wakeups, flashlight walkarounds, and 60,000+ pounds of JP-5 jet fuel to cooking hot steaks in the aft galley! Uncover the gas-turbine thermodynamics behind deliberately shutting down and feathering Engine #1 on station—and why Lockheed's accessory architecture made outboard #1 the cleanest, quietest engine to park.",
     captioned: "./videos/vig06_v1.mp4",
     clean: "./videos/vig06_v1.mp4",
@@ -808,7 +800,7 @@ const VIGNETTES = [
     kicker: "EXPLORER DEEP-DIVE #7  •  VECTORS, DOPPLER & CELESTIAL NAV  •  5m 57s",
     title: "Navigating at 300 Knots Before GPS: Dead Reckoning, Wind Triangles & Stars",
     runtime: "5:57",
-    linkedEp: "Episode 3 (T=2:58) & Episode 8 (T=4:45)",
+    linkedEp: "Chapters III & VIII",
     desc: "In October 1979, only 4 experimental Navstar test satellites existed—operational GPS was still 15 years away, and CAC 5's flight deck relied on a round GTP-4 grease-pencil plotter! Learn how the Navigator fused E6B vector wind triangles, 4-beam AN/APN-153 Doppler radar (and survived 'glassy sea' dropouts!), LORAN-C hyperbolas, and periscopic sextant star shots.",
     captioned: "./videos/vig07_v1.mp4",
     clean: "./videos/vig07_v1.mp4",
@@ -942,7 +934,7 @@ function renderSidebarsAndLibrary() {
         <p style="color:var(--text-muted); font-size:13.8px; margin-bottom:14px;">${v.desc}</p>
       </div>
       <div>
-        <div style="font-family:Consolas,monospace; font-size:12px; color:var(--cyan); margin-bottom:10px;">Episode Hook: ${v.linkedEp}</div>
+        <div style="font-family:Consolas,monospace; font-size:12px; color:var(--cyan); margin-bottom:10px;">Related: ${v.linkedEp}</div>
         ${v.ready ? `<button class="btn-explore-now" style="width:100%; padding:10px;" onclick="switchMode('episodes'); launchVignette('${v.id}', false);">▶ Watch Deep-Dive &amp; Open Home Lab</button>` : ""}
       </div>
     </div>
@@ -1032,54 +1024,13 @@ function returnToBookmarkedEpisode() {
   bookmark = null;
   const resumeAt = Math.max(0, time - 1.5);
   loadEpisode(epIdx, resumeAt, true);
-  // Suppress immediate re-popup at that same second
-  EPISODES[epIdx].hooks.forEach(h => {
-    if (time >= h.start - 3 && time <= h.end + 5) {
-      dismissedHooks[h.vigId] = true;
-    }
-  });
 }
 
-function showToastForVig(vigId) {
-  const vig = VIGNETTES.find(v => v.id === vigId);
-  if (!vig) return;
-  activeToastVigId = vigId;
-  document.getElementById("toastKicker").textContent = `🔬 EXPLORE DEEP-DIVE (${vig.runtime})`;
-  document.getElementById("toastTitle").textContent = vig.title;
-  document.getElementById("explorerToast").classList.add("show");
-}
-
-function hideToast() {
-  activeToastVigId = null;
-  document.getElementById("explorerToast").classList.remove("show");
-}
-
-function dismissToast() {
-  if (activeToastVigId) dismissedHooks[activeToastVigId] = true;
-  hideToast();
-}
-
-function launchActiveToastVignette() {
-  if (activeToastVigId) launchVignette(activeToastVigId, true);
-}
+function hideToast() {}
 
 player.addEventListener("timeupdate", () => {
   syncTrackAndOverlay();
   if (currentKind !== "episode" || appMode === "movie") return;
-  const ep = EPISODES[currentEpIdx];
-  const t = player.currentTime;
-  let matched = null;
-  for (const h of ep.hooks) {
-    if (t >= h.start && t <= h.end && !dismissedHooks[h.vigId]) {
-      matched = h.vigId;
-      break;
-    }
-  }
-  if (matched && activeToastVigId !== matched) {
-    showToastForVig(matched);
-  } else if (!matched && activeToastVigId) {
-    hideToast();
-  }
 });
 
 player.addEventListener("ended", () => {
