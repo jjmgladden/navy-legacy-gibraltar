@@ -1,0 +1,182 @@
+WEBVTT
+
+00:00:03.000 --> 00:00:11.250
+What does it actually feel like to live and work inside
+an aluminum patrol plane for 10 to 12 straight hours over the ocean?
+
+00:00:11.900 --> 00:00:20.150
+For Grandpa Joe's Combat Aircrew 5, a mission day often started
+when the rest of the world was fast asleep—at 1:00 in the morning!
+
+00:00:20.850 --> 00:00:28.650
+Remember that night in Sigonella, Sicily, when the nearest hotel
+was three and a half hours away—meaning a seven-hour round-trip bus ride?
+
+00:00:29.050 --> 00:00:37.450
+Rather than fly exhausted, Riley Joe, Mad Jack, and the crew
+borrowed mattresses and slept right inside their parked P-3B!
+
+00:00:38.050 --> 00:00:43.700
+Three hours before takeoff came weather and intelligence briefings,
+checking out classified crypto codes,
+
+00:00:43.950 --> 00:00:49.950
+and walking out onto the dark ramp with flashlights
+for a meticulous exterior preflight inspection:
+
+00:00:50.400 --> 00:00:57.450
+checking tires, hydraulic struts, propeller dome oil levels,
+and 48 sonobuoy belly chutes.
+
+00:00:58.050 --> 00:01:06.450
+Fully loaded for a long Mediterranean patrol, a P-3B weighed
+up to 135,000 pounds—nearly 68 tons—
+
+00:01:06.900 --> 00:01:13.530
+and almost half of that weight, over 60,000 pounds,
+was JP-5 jet fuel packed inside its wings!
+
+00:01:15.130 --> 00:01:24.080
+Once airborne and out on patrol station, Combat Aircrew 5 did something
+that sounds completely crazy if you've only flown on commercial airliners:
+
+00:01:24.530 --> 00:01:33.530
+they deliberately shut down a perfectly healthy engine—almost always
+Engine #1, far out on the left wing—and feathered its propeller!
+
+00:01:34.080 --> 00:01:38.280
+Why on Earth would shutting off one engine
+save so much fuel?
+
+00:01:38.680 --> 00:01:44.830
+The answer lies in gas-turbine thermodynamics—
+specifically, Specific Fuel Consumption!
+
+00:01:45.480 --> 00:01:54.780
+Unlike a car engine, an axial-flow gas turbine like the Allison T56
+is thirstiest and least efficient when throttled way back to low power,
+
+00:01:55.080 --> 00:02:02.730
+because its 14-stage compressor still burns huge baseline fuel
+just pumping and squeezing air at low pressure ratios.
+
+00:02:03.130 --> 00:02:09.230
+A turbine reaches peak thermal efficiency when running hot and hard—
+around 80 to 90 percent power!
+
+00:02:09.730 --> 00:02:15.280
+At low 200-knot sub-hunting speeds,
+four engines loaf along inefficiently.
+
+00:02:15.880 --> 00:02:23.680
+By shutting down and feathering Engine #1—rotating its four blades
+edge-on to 83 degrees so drag drops near zero—
+
+00:02:23.880 --> 00:02:30.980
+the remaining three turbines throttle up into their thermodynamic sweet spot,
+cutting total fuel burn by 10 to 15 percent
+
+00:02:31.080 --> 00:02:35.260
+and stretching patrol endurance from 9 hours
+to over 12 or 14 hours!
+
+00:02:36.860 --> 00:02:43.710
+Wait—why did P-3 pilots always shut down Engine #1 first
+instead of #2 or #3?
+
+00:02:44.460 --> 00:02:47.610
+Look at Lockheed's clever aircraft systems engineering!
+
+00:02:47.860 --> 00:02:58.810
+First, the two inboard engines—#2 and #3—carried the heavy hydraulic pumps
+and cabin pressurization bleed-air ducts that powered flight controls and kept the crew breathing comfortably,
+
+00:02:59.210 --> 00:03:04.010
+while Engines #2, #3, and #4 drove
+the three primary electrical generators!
+
+00:03:04.510 --> 00:03:12.010
+Engine #1, out on the port wingtip, had no generator attached
+on standard P-3 models—making it the cleanest engine to park!
+
+00:03:12.560 --> 00:03:18.660
+Even better, shutting down an outboard engine creates asymmetric yaw
+that the pilot trims out with rudder,
+
+00:03:19.110 --> 00:03:27.660
+and keeping #1's stationary blades far away from the fuselage reduced cabin noise
+and vibration for the acoustic operators listening for faint submarines!
+
+00:03:29.460 --> 00:03:38.260
+Inside that vibrating aluminum tube, 12 crewmen had to stay sharp
+through half a day of constant drone, turbulence, and cigarette smoke.
+
+00:03:38.860 --> 00:03:46.210
+Because three pilots were aboard, they rotated every couple of hours
+between the left seat, right seat, and scanning out bubble windows.
+
+00:03:46.860 --> 00:03:56.710
+Down in the tail section sat a compact electric aircraft galley—complete with
+hot plates, an oven, a coffee maker, and a refrigerator—plus two crew-rest bunks!
+
+00:03:57.210 --> 00:04:06.610
+Junior crewmen often took turns playing airborne chef, cooking hot steaks,
+burgers, or scrambled eggs mid-mission to keep morale high over the cold Atlantic or Med!
+
+00:04:07.160 --> 00:04:10.260
+Yet comfort vanished fast when weather turned ugly:
+
+00:04:10.360 --> 00:04:14.860
+imagine 12 hours on duty, fighting thunderstorm static
+at 2:00 in the morning
+
+00:04:15.110 --> 00:04:19.910
+after diverting through Lisbon on an emergency government fuel voucher—
+a “Cadillac chit”—
+
+00:04:20.310 --> 00:04:26.880
+and walking across NAS Rota's flooded tarmac in driving rain
+after 9.8 grueling hours aloft.
+
+00:04:28.480 --> 00:04:33.780
+You can prove both the fuel-burn math
+and propeller feathering physics at home right now!
+
+00:04:34.280 --> 00:04:38.030
+First, grab a calculator for a 30-second
+patrol fuel challenge:
+
+00:04:38.580 --> 00:04:42.680
+suppose your P-3 has 36,000 pounds
+of loiter fuel left.
+
+00:04:43.130 --> 00:04:47.980
+With all four turbines throttled back,
+each engine burns 850 pounds per hour—
+
+00:04:48.230 --> 00:04:52.830
+3,400 pounds an hour total,
+giving you 10.6 hours.
+
+00:04:53.380 --> 00:04:55.180
+Now, shut down Engine #1!
+
+00:04:55.680 --> 00:05:02.780
+The three remaining engines work harder at 960 pounds per hour each—
+only 2,880 pounds per hour total—
+
+00:05:02.980 --> 00:05:09.030
+stretching that exact same fuel to 12.5 hours:
+nearly two bonus hours to catch a sub!
+
+00:05:09.580 --> 00:05:16.830
+Second, hold a flat ruler vertically like a wide propeller blade
+in front of a fan—feel the wind push it backward—
+
+00:05:17.130 --> 00:05:22.030
+then twist it 90 degrees edge-on into feather
+and feel the drag vanish!
+
+00:05:22.630 --> 00:05:31.980
+Next time you talk with Grandpa Joe, ask him who the best airborne galley cook was
+on Combat Aircrew 5—and how loud those bunks were right next to the sonobuoy chutes!
