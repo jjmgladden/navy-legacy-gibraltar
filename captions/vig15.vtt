@@ -1,0 +1,190 @@
+WEBVTT
+
+00:00:01.450 --> 00:00:08.550
+Throughout their entire deployment, 26-year-old Navy friends
+Riley Joe and Mad Jack agreed on almost every call—
+
+00:00:09.060 --> 00:00:14.850
+except once, on the stormy night of October 12th, 1979,
+off the coast of Algeria.
+
+00:00:15.720 --> 00:00:23.480
+Why was Mission Commander Mad Jack pushing so hard to press through
+towering thunderstorms to reach NAS Sigonella, Sicily?
+
+00:00:24.310 --> 00:00:25.310
+It wasn't stubbornness.
+
+00:00:25.990 --> 00:00:30.910
+Locked inside Mad Jack's custody
+was a pouch of top-secret Cold War CRYPTO—
+
+00:00:31.730 --> 00:00:39.020
+classified cryptographic key material checked out in Sigonella
+that had to be returned and destroyed under strict military lock and key!
+
+00:00:40.070 --> 00:00:43.910
+What actually WAS inside a 1979 Navy CRYPTO package,
+
+00:00:44.600 --> 00:00:47.830
+how do unbreakable secret codes work in plain math,
+
+00:00:48.460 --> 00:00:51.350
+and why couldn't they afford to let a single strip go missing?
+
+00:00:53.050 --> 00:00:54.900
+Start with a basic problem of physics:
+
+00:00:55.470 --> 00:00:57.990
+a radio transmitter doesn't send a private text tube
+just to your friends.
+
+00:00:58.260 --> 00:01:03.590
+It blasts electromagnetic waves out in every direction—
+
+00:01:04.230 --> 00:01:12.070
+meaning Soviet intelligence trawlers like the Ladoga and listening posts
+in Moscow heard every single signal a Navy P-3B broadcast!
+
+00:01:12.700 --> 00:01:17.910
+If you send plain English—called plaintext—
+Ivan knows exactly which submarine you just found.
+
+00:01:18.750 --> 00:01:22.550
+So how do you scramble a message into unreadable gibberish,
+called ciphertext?
+
+00:01:23.330 --> 00:01:28.800
+Kids often start with a shift cipher,
+sliding every letter forward three spots so A becomes D.
+
+00:01:29.500 --> 00:01:31.700
+Fun for clubhouses, terrible for war!
+
+00:01:32.450 --> 00:01:36.200
+Because in English, the letter E shows up 12% of the time,
+
+00:01:36.250 --> 00:01:41.490
+any enemy codebreaker counting letter frequencies
+cracks a simple cipher—or repeating keyword—in minutes!
+
+00:01:43.340 --> 00:01:50.400
+So how did Cold War cryptographers build codes that not even
+the biggest Soviet supercomputer on Earth could crack?
+
+00:01:51.240 --> 00:01:54.140
+With truly random, single-use keys—
+
+00:01:54.680 --> 00:01:57.970
+built on the mathematical magic of the One-Time Pad!
+
+00:01:58.760 --> 00:02:02.220
+Turn every letter or digital bit of your message into numbers,
+
+00:02:02.490 --> 00:02:07.280
+and add a completely random stream of secret key numbers
+that is never repeated.
+
+00:02:08.280 --> 00:02:13.120
+Here is why mathematician Claude Shannon proved
+a true random key is unbreakable:
+
+00:02:13.980 --> 00:02:19.190
+suppose Ivan intercepts a four-letter scrambled radio burst,
+X-Q-Z-M.
+
+00:02:20.000 --> 00:02:23.640
+If a Soviet computer tests every possible four-letter key,
+
+00:02:23.690 --> 00:02:26.900
+one key turns X-Q-Z-M into the word 'EAST,'
+
+00:02:27.360 --> 00:02:29.990
+another equally valid key turns it into 'WEST,'
+
+00:02:30.530 --> 00:02:32.230
+and another turns it into 'NOPE'!
+
+00:02:33.200 --> 00:02:38.900
+Without the exact random key sheet in Mad Jack's pouch,
+every four-letter word in the dictionary is equally likely—
+
+00:02:39.140 --> 00:02:42.870
+giving the enemy zero mathematical foothold!
+
+00:02:44.570 --> 00:02:49.090
+There is just one gigantic catch
+to unbreakable key-based encryption:
+
+00:02:49.870 --> 00:02:55.640
+if the enemy ever steals, photographs, or copies
+your physical key list before it's destroyed,
+
+00:02:56.240 --> 00:03:00.580
+they can instantly read every top-secret fleet message
+sent with that key!
+
+00:03:01.440 --> 00:03:04.790
+In 1979—long before modern internet encryption—
+
+00:03:05.280 --> 00:03:09.760
+Navy crews physically signed out rolls
+of punched eight-hole paper key tape and printed codebooks
+
+00:03:10.180 --> 00:03:14.380
+from steel safes under Two-Person Integrity,
+
+00:03:14.560 --> 00:03:19.620
+meaning two cleared personnel had to witness every handoff
+and every burn-bag shredding!
+
+00:03:20.490 --> 00:03:28.430
+Just eleven years earlier, when North Korea captured the intelligence ship
+U.S.S. Pueblo before her crew could finish burning all their paper CRYPTO keys,
+
+00:03:29.010 --> 00:03:32.500
+it triggered one of the worst intelligence disasters of the Cold War—
+
+00:03:33.290 --> 00:03:40.470
+which is why carrying live Sigonella keys into an unplanned
+civilian country made every Mission Commander sweat bullets!
+
+00:03:42.170 --> 00:03:47.540
+How did Riley Joe and Mad Jack balance
+flight safety against CRYPTO security?
+
+00:03:48.320 --> 00:03:51.480
+Safety of flight came first so twelve men survived the storm,
+
+00:03:51.760 --> 00:03:59.350
+while Mad Jack kept continuous armed custody of every classified pouch
+through Lisbon and back onto U.S. Navy soil at Rota!
+
+00:04:00.260 --> 00:04:05.690
+Amazingly, right around the late 1970s,
+mathematicians invented Public-Key Cryptography—
+
+00:04:06.240 --> 00:04:10.330
+like mailing anyone an open metal padlock
+they can snap shut on a box,
+
+00:04:10.510 --> 00:04:12.250
+while only your private key opens it—
+
+00:04:12.890 --> 00:04:15.840
+the exact math protecting your parents' phone and bank today!
+
+00:04:16.750 --> 00:04:21.030
+You can build a truly unbreakable Cold War One-Time Pad
+at home in 60 seconds:
+
+00:04:21.660 --> 00:04:25.360
+roll a die to generate random shift numbers
+on two matching slips of paper,
+
+00:04:25.910 --> 00:04:27.810
+destroy each line after one secret note,
+
+00:04:28.130 --> 00:04:31.100
+and not even a supercomputer could crack
+your kitchen-table code!
