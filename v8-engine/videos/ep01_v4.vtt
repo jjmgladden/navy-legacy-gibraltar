@@ -1,0 +1,873 @@
+WEBVTT
+
+1
+00:00:01.120 --> 00:00:04.120
+Welcome to Gramps' V8 Speed Shop.
+
+2
+00:00:04.160 --> 00:00:07.000
+Whether you're watching this at home, getting fired up for Build Day,
+
+3
+00:00:07.040 --> 00:00:10.200
+hey Thaniel, and hey Griz, Haddie, James,
+
+4
+00:00:10.240 --> 00:00:12.760
+Laila, and Ben, if you're watching along too,
+
+5
+00:00:12.800 --> 00:00:16.160
+or you're already pulled up to the workbench at Gramps' house,
+
+6
+00:00:16.200 --> 00:00:20.340
+you are about to build one of the coolest machines humans ever invented.
+
+7
+00:00:20.840 --> 00:00:26.120
+Inside this box are more than 270 pieces of clear plastic,
+
+8
+00:00:26.160 --> 00:00:31.280
+gears, belts, valve springs, wires, and tiny steel screws.
+
+9
+00:00:31.320 --> 00:00:35.400
+Once you build this V8 engine from the inside out with your own hands,
+
+10
+00:00:35.440 --> 00:00:38.460
+you're going to have X-ray vision for the rest of your life.
+
+11
+00:00:38.920 --> 00:00:40.800
+Every time you hear a pickup truck,
+
+12
+00:00:40.840 --> 00:00:45.080
+a lawn mower, a race car, or a propeller airplane roar to life,
+
+13
+00:00:45.120 --> 00:00:48.500
+your brain will picture exactly what's moving inside the metal.
+
+14
+00:00:50.160 --> 00:00:54.360
+Before we touch a screwdriver, let's follow pages one and two of your instruction
+
+15
+00:00:54.400 --> 00:00:56.920
+manual and answer the biggest question of all.
+
+16
+00:00:56.960 --> 00:01:01.040
+What do the words internal combustion actually mean?
+
+17
+00:01:01.080 --> 00:01:05.720
+For more than a hundred years, early engines like railroad steam locomotives
+
+18
+00:01:05.760 --> 00:01:07.340
+used external combustion.
+
+19
+00:01:07.720 --> 00:01:12.280
+You burned a roaring fire of wood or coal in a firebox outside the
+
+20
+00:01:12.320 --> 00:01:16.800
+engine to boil a giant tank of water into pressurized steam,
+
+21
+00:01:16.840 --> 00:01:20.400
+piped that steam into a cylinder to push a piston and spin the drive
+
+22
+00:01:20.440 --> 00:01:24.900
+wheels, and waited up to 45 minutes just to build enough steam to move.
+
+23
+00:01:25.800 --> 00:01:30.400
+Then in 1876, a German inventor named Nicolaus Otto,
+
+24
+00:01:30.440 --> 00:01:34.980
+spelled O-T-T-O, perfected a bold four-stroke shortcut.
+
+25
+00:01:35.280 --> 00:01:38.520
+And by the way, even though Otto sounds just like auto,
+
+26
+00:01:38.560 --> 00:01:42.200
+the word automobile actually comes from the Greek word autos,
+
+27
+00:01:42.240 --> 00:01:44.760
+meaning self, and the Latin word mobilis,
+
+28
+00:01:44.800 --> 00:01:48.220
+meaning moving, a self-moving vehicle that didn't need a horse.
+
+29
+00:01:48.800 --> 00:01:53.920
+Still, since Nicolaus Otto's four-stroke Otto cycle engine made modern automobiles
+
+30
+00:01:53.960 --> 00:01:57.760
+possible, that's one of history's happiest coincidences.
+
+31
+00:01:57.800 --> 00:02:01.160
+Combustion simply means burning fuel super fast,
+
+32
+00:02:01.200 --> 00:02:06.280
+and internal means trapping that burst directly inside a sealed metal cylinder
+
+33
+00:02:06.320 --> 00:02:10.920
+so hot, expanding gas shoves a sliding piston straight down like a hammer
+
+34
+00:02:10.960 --> 00:02:12.300
+and makes power instantly.
+
+35
+00:02:13.760 --> 00:02:17.960
+Page two of your manual also points out three different ways real vehicles
+
+36
+00:02:18.000 --> 00:02:22.200
+make spinning power, and every good mechanic knows the difference.
+
+37
+00:02:22.240 --> 00:02:24.400
+First is an electric motor.
+
+38
+00:02:24.440 --> 00:02:28.120
+Electricity from a battery flows through copper wire coils,
+
+39
+00:02:28.160 --> 00:02:33.040
+creating invisible magnetic push and pull forces that spin a shaft silently
+
+40
+00:02:33.080 --> 00:02:35.220
+without burning a single drop of fuel.
+
+41
+00:02:36.000 --> 00:02:38.880
+Second is a gasoline or petrol engine,
+
+42
+00:02:38.920 --> 00:02:40.640
+like the V8 we're building.
+
+43
+00:02:40.680 --> 00:02:43.680
+It mixes air with a fine mist of gasoline,
+
+44
+00:02:43.720 --> 00:02:47.920
+squeezes it tight, and fires a miniature lightning bolt from a spark plug
+
+45
+00:02:47.960 --> 00:02:49.060
+to light the fireball.
+
+46
+00:02:49.920 --> 00:02:54.960
+Third is a heavy-duty diesel engine, the kind rumbling inside big bulldozers,
+
+47
+00:02:55.000 --> 00:02:57.480
+farm tractors, and eighteen-wheelers.
+
+48
+00:02:57.520 --> 00:03:00.860
+Believe it or not, a diesel engine has no spark plugs at all.
+
+49
+00:03:01.520 --> 00:03:05.800
+Instead, its pistons squeeze pure air 20 to 1,
+
+50
+00:03:05.840 --> 00:03:10.440
+so hard that the air itself heats up past 1,000°F.
+
+51
+00:03:10.480 --> 00:03:14.400
+The instant diesel fuel sprays into that super hot squeezed air,
+
+52
+00:03:14.440 --> 00:03:15.940
+it ignites all by itself.
+
+53
+00:03:17.470 --> 00:03:22.510
+Now, if Griz is watching, here is where chemistry and physics team up inside
+
+54
+00:03:22.550 --> 00:03:25.870
+every cylinder, because an engine doesn't run on magic,
+
+55
+00:03:25.910 --> 00:03:30.330
+it runs on hydrocarbon chemistry and the laws of thermodynamics.
+
+56
+00:03:31.070 --> 00:03:35.830
+Gasoline is made of hydrocarbon molecules, chains built strictly out of carbon
+
+57
+00:03:35.870 --> 00:03:40.710
+and hydrogen atoms, led by octane, C₈H₁₈,
+
+58
+00:03:40.750 --> 00:03:43.530
+eight carbon atoms bonded to 18 hydrogens.
+
+59
+00:03:43.950 --> 00:03:48.590
+That's literally where the 87 or 93 octane rating on a gas pump comes
+
+60
+00:03:48.630 --> 00:03:53.150
+from. When the spark plug snaps, oxygen molecules,
+
+61
+00:03:53.190 --> 00:03:58.190
+O₂ from the air, break those bonds and snap together into carbon dioxide and
+
+62
+00:03:58.230 --> 00:04:00.450
+real water vapor, H₂O.
+
+63
+00:04:01.030 --> 00:04:05.710
+In fact, burning one gallon of gasoline produces more than a gallon of pure
+
+64
+00:04:05.750 --> 00:04:09.070
+water, which is why you see white steam and water dripping out of a
+
+65
+00:04:09.110 --> 00:04:10.730
+cold tailpipe on a winter morning.
+
+66
+00:04:11.650 --> 00:04:17.790
+Even better, 27 gas molecules going in rearrange into 34 gas molecules coming
+
+67
+00:04:17.830 --> 00:04:20.790
+out, while releasing an enormous burst of heat,
+
+68
+00:04:20.830 --> 00:04:23.330
+what chemists call an exothermic reaction.
+
+69
+00:04:24.110 --> 00:04:28.790
+That's where thermodynamics, the physics of turning heat into mechanical power,
+
+70
+00:04:28.830 --> 00:04:33.550
+takes over. The first law of thermodynamics states that energy can never be
+
+71
+00:04:33.590 --> 00:04:35.810
+created out of nothing or destroyed.
+
+72
+00:04:35.930 --> 00:04:41.610
+It only transforms. Our engine unlocks potential energy stored inside octane's
+
+73
+00:04:41.650 --> 00:04:47.010
+chemical bonds, turns it into 4,000°F thermal energy that sends gas molecules
+
+74
+00:04:47.050 --> 00:04:50.010
+slamming into the piston crown at supersonic speed,
+
+75
+00:04:50.050 --> 00:04:53.510
+and transforms that pressure into spinning mechanical power.
+
+76
+00:04:55.470 --> 00:04:58.390
+Now, flip on your engineer's eagle eye,
+
+77
+00:04:58.430 --> 00:05:02.230
+because throughout this series, we are going to play mechanical detective
+
+78
+00:05:02.270 --> 00:05:07.190
+and spot every place where our plastic model matches a real metal V8,
+
+79
+00:05:07.230 --> 00:05:10.370
+and every place where the toy designers took a clever shortcut.
+
+80
+00:05:10.950 --> 00:05:14.510
+Shortcut number one is obvious the moment you think about it.
+
+81
+00:05:14.550 --> 00:05:20.550
+If we set off real 4,000°F gasoline explosions inside clear plastic cylinders
+
+82
+00:05:20.590 --> 00:05:25.210
+on Gramps' table, our engine would melt into a pancake in two seconds.
+
+83
+00:05:25.850 --> 00:05:30.710
+So, in step 27, we'll bolt a small battery-powered electric motor onto the
+
+84
+00:05:30.750 --> 00:05:34.990
+back of our crankshaft to spin the whole engine safely from behind,
+
+85
+00:05:35.030 --> 00:05:39.270
+while tiny red LED lights flash inside the cylinders to show where the spark
+
+86
+00:05:39.310 --> 00:05:40.090
+plugs fire.
+
+87
+00:05:40.670 --> 00:05:44.550
+And wait until episode five, where you'll count the teeth on the red timing
+
+88
+00:05:44.590 --> 00:05:48.830
+gears and catch an even bigger shortcut the toy designers tried to sneak past
+
+89
+00:05:48.870 --> 00:05:49.170
+us.
+
+90
+00:05:50.720 --> 00:05:55.920
+Next question. Why does our engine have eight cylinders folded into a V?
+
+91
+00:05:55.960 --> 00:06:00.240
+A single cylinder engine works fine on a push lawnmower because it only needs
+
+92
+00:06:00.280 --> 00:06:04.960
+a modest spin, even though it only gets one power punch every two full
+
+93
+00:06:05.000 --> 00:06:05.980
+turns of the shaft.
+
+94
+00:06:06.800 --> 00:06:10.000
+When inventors wanted serious, smooth muscle,
+
+95
+00:06:10.040 --> 00:06:13.280
+they tried lining up eight cylinders in one straight row,
+
+96
+00:06:13.320 --> 00:06:16.160
+called a straight eight or inline eight.
+
+97
+00:06:16.200 --> 00:06:20.920
+It ran smoothly all right, but the engine block stretched over 4 feet long,
+
+98
+00:06:20.960 --> 00:06:26.080
+weighed a ton, and that super long crankshaft twisted under load like a licorice
+
+99
+00:06:26.120 --> 00:06:26.580
+stick.
+
+100
+00:06:27.300 --> 00:06:33.720
+So, way back in 1902, a brilliant French inventor named Léon Levavasseur patented
+
+101
+00:06:33.760 --> 00:06:37.740
+the 90° V8, originally to power early airplanes.
+
+102
+00:06:38.420 --> 00:06:41.140
+By splitting eight cylinders into two rows,
+
+103
+00:06:41.180 --> 00:06:45.940
+called banks, of four cylinders each, tilted 90° apart like an open
+
+104
+00:06:45.980 --> 00:06:49.380
+book, all eight pistons share one short,
+
+105
+00:06:49.420 --> 00:06:52.560
+rock solid crankshaft right down at the bottom of the V.
+
+106
+00:06:53.180 --> 00:06:57.200
+Half the length, way stiffer, and nonstop overlapping power.
+
+107
+00:06:58.720 --> 00:07:01.760
+Open your manual to the component list on pages 5,
+
+108
+00:07:01.800 --> 00:07:08.360
+6, and 7 and watch how all 270 parts group into four clean building
+
+109
+00:07:08.400 --> 00:07:12.960
+blocks. First, in gold at the bottom is the rotating backbone,
+
+110
+00:07:13.000 --> 00:07:16.440
+our four-throw crankshaft, eight pistons, wrist pins,
+
+111
+00:07:16.480 --> 00:07:19.540
+and connecting rods inside the clear V block.
+
+112
+00:07:20.080 --> 00:07:24.280
+Second, in cyan on top of each bank are the breathing cylinder heads,
+
+113
+00:07:24.320 --> 00:07:28.120
+numbered one through four on one side and five through eight on the other,
+
+114
+00:07:28.160 --> 00:07:32.940
+holding 16 spring-loaded valves and 16 bright red rocker arms.
+
+115
+00:07:33.480 --> 00:07:36.680
+Third, in emerald up front is the mechanical brain,
+
+116
+00:07:36.720 --> 00:07:41.720
+twin overhead camshafts, red timing gears, the toothed rubber timing belt,
+
+117
+00:07:41.760 --> 00:07:44.060
+and the spinning seven-blade cooling fan.
+
+118
+00:07:44.480 --> 00:07:48.200
+And fourth, in red are the twin rear ignition distributors,
+
+119
+00:07:48.240 --> 00:07:51.160
+eight spark plug wires, black exhaust manifolds,
+
+120
+00:07:51.200 --> 00:07:54.860
+the red top intake cover, and the blue sound and battery base.
+
+121
+00:07:56.430 --> 00:08:00.630
+Now, listen closely because seasoned mechanics who have built this exact kit
+
+122
+00:08:00.670 --> 00:08:04.950
+learned two huge lessons on page seven that will save you and Gramps a
+
+123
+00:08:04.990 --> 00:08:08.850
+ton of headaches. First, use compartmentalized trays.
+
+124
+00:08:09.230 --> 00:08:13.150
+Keep the big clear housings in the box tray and sort small parts into
+
+125
+00:08:13.190 --> 00:08:18.430
+a divided organizer box, keeping tiny candy-colored pieces safely off the
+
+126
+00:08:18.470 --> 00:08:21.010
+floor, especially when Laila and Ben are nearby.
+
+127
+00:08:21.710 --> 00:08:24.670
+Second, look at the bulk screws on page seven.
+
+128
+00:08:24.710 --> 00:08:31.350
+You get 56 screw B fasteners and 49 slightly smaller screw C fasteners.
+
+129
+00:08:31.390 --> 00:08:35.030
+At a quick glance, screw B and screw C look super similar,
+
+130
+00:08:35.070 --> 00:08:37.090
+so never dump those two bags together.
+
+131
+00:08:37.630 --> 00:08:42.190
+Put screw B and screw C in separate labeled slots right now.
+
+132
+00:08:42.230 --> 00:08:44.470
+Even more important, look at the third screw,
+
+133
+00:08:44.510 --> 00:08:46.410
+screw A times one.
+
+134
+00:08:46.910 --> 00:08:49.750
+There is only one screw A in the entire box,
+
+135
+00:08:49.790 --> 00:08:54.030
+and you can spot it immediately by its wide built-in washer collar.
+
+136
+00:08:54.070 --> 00:08:56.490
+Guard that single screw A like treasure.
+
+137
+00:08:56.630 --> 00:08:59.990
+You'll need it at step 20 to hold the spinning cooling fan onto the
+
+138
+00:09:00.030 --> 00:09:00.530
+front cover.
+
+139
+00:09:01.730 --> 00:09:06.010
+Pro-builder lesson number two is straight out of a real machine shop,
+
+140
+00:09:06.050 --> 00:09:11.090
+tolerances and deburring. When you twist the plastic parts off their molded
+
+141
+00:09:11.130 --> 00:09:16.250
+racks, especially the eight gray piston pins on page six and the 16 gray
+
+142
+00:09:16.290 --> 00:09:21.570
+cam lobes, they often leave behind a tiny 1mm bump of leftover plastic
+
+143
+00:09:21.610 --> 00:09:22.590
+called a burr.
+
+144
+00:09:23.250 --> 00:09:27.450
+One tiny burr doesn't look like much until it jams a piston pin inside
+
+145
+00:09:27.490 --> 00:09:32.010
+its bore. Keep a simple nail file or emery board on Gramps' bench and
+
+146
+00:09:32.050 --> 00:09:36.910
+lightly sand any rough nubs smooth so every pin spins completely free.
+
+147
+00:09:37.690 --> 00:09:42.050
+Also, notice the tip of the kit's little blue screwdriver is lightly magnetized
+
+148
+00:09:42.090 --> 00:09:47.450
+to hold tiny screws, and its small handle helps keep strong hands from overtightening
+
+149
+00:09:47.490 --> 00:09:49.310
+and stripping the soft plastic threads.
+
+150
+00:09:50.030 --> 00:09:54.190
+Finally, here's a smart early prep step from step 36.
+
+151
+00:09:54.230 --> 00:09:57.830
+Before starting step one, flip the blue base upside down,
+
+152
+00:09:57.870 --> 00:10:01.830
+load three fresh AA batteries, matching the plus and minus signs,
+
+153
+00:10:01.870 --> 00:10:05.910
+screw the cover shut, and leave the cords unplugged so your test stand is
+
+154
+00:10:05.950 --> 00:10:07.010
+ready when we need it.
+
+155
+00:10:08.370 --> 00:10:12.570
+So here is your workbench mission number one when you step up to Gramps'
+
+156
+00:10:12.610 --> 00:10:16.810
+table. First, unpack and sort your parts into trays,
+
+157
+00:10:16.850 --> 00:10:22.210
+keeping screw B and screw C separated and locking that one special screw A
+
+158
+00:10:22.250 --> 00:10:23.670
+in its own safe spot.
+
+159
+00:10:24.290 --> 00:10:29.930
+Second, twist off and smooth the eight gray piston wrist pins until zero plastic
+
+160
+00:10:29.970 --> 00:10:35.030
+burr remains. And third, load three fresh AA batteries into the blue base.
+
+161
+00:10:35.750 --> 00:10:39.010
+In episode two, we'll tackle steps one through five,
+
+162
+00:10:39.050 --> 00:10:43.570
+bolting all eight pistons onto the cross-plane crankshaft and discovering
+
+163
+00:10:43.610 --> 00:10:48.230
+why no real engine on Earth could survive with a split two-piece piston.
+
+164
+00:10:48.850 --> 00:10:52.210
+Before we finish today though, let's pause for a couple of minutes to look
+
+165
+00:10:52.250 --> 00:10:54.590
+at the biggest engineering truth of all.
+
+166
+00:10:56.070 --> 00:11:02.830
+Think for a moment about those 270 parts sitting inside your V8 engine block.
+
+167
+00:11:02.870 --> 00:11:05.510
+Imagine if somebody walked into Gramps' garage,
+
+168
+00:11:05.550 --> 00:11:08.670
+looked at the clear cylinder block, the eight pistons,
+
+169
+00:11:08.710 --> 00:11:13.710
+the toothed timing belt, and those tiny steel screws threaded to a fraction
+
+170
+00:11:13.750 --> 00:11:17.610
+of a millimeter, and told you, nobody designed this kit.
+
+171
+00:11:18.050 --> 00:11:20.670
+A tornado just blew through a plastic factory,
+
+172
+00:11:20.710 --> 00:11:25.190
+and all 270 pieces accidentally fell into place.
+
+173
+00:11:25.230 --> 00:11:27.630
+You'd laugh right out loud, wouldn't you?
+
+174
+00:11:27.670 --> 00:11:33.670
+Every gear tooth, every screw thread, and every moving linkage unmistakably
+
+175
+00:11:33.710 --> 00:11:38.450
+points to a mind, a purpose, and an intelligent designer.
+
+176
+00:11:39.330 --> 00:11:44.610
+Now, zoom out from our tabletop model to the real universe all around us.
+
+177
+00:11:44.650 --> 00:11:49.370
+From the exact carbon and hydrogen bonds that Griz studies in chemistry to
+
+178
+00:11:49.410 --> 00:11:53.890
+the laws of thermodynamics and electromagnetism that work the exact same way
+
+179
+00:11:53.930 --> 00:11:57.890
+every single second, whether you're standing in Gramps' garage or looking
+
+180
+00:11:57.930 --> 00:11:59.350
+across a distant galaxy.
+
+181
+00:12:00.250 --> 00:12:05.170
+Why is our universe governed by dependable mathematical laws instead of random
+
+182
+00:12:05.210 --> 00:12:10.570
+chaos? 3,000 years ago, King David looked up at the precision of the skies
+
+183
+00:12:10.610 --> 00:12:13.490
+and wrote in Psalm 19 verses 1 and 2,
+
+184
+00:12:13.530 --> 00:12:16.050
+the heavens declare the glory of God,
+
+185
+00:12:16.090 --> 00:12:18.430
+and the sky above proclaims his handiwork.
+
+186
+00:12:18.970 --> 00:12:23.330
+Day to day pours out speech, and night to night reveals knowledge.
+
+187
+00:12:23.370 --> 00:12:27.090
+In context, David wasn't saying the stars speak with human voices.
+
+188
+00:12:27.130 --> 00:12:31.730
+He was marveling that the physical world God built is like an open book,
+
+189
+00:12:31.770 --> 00:12:35.630
+pouring out constant evidence of the wisdom and power of its maker.
+
+190
+00:12:36.550 --> 00:12:39.970
+And in the New Testament, the Apostle Paul takes us even deeper.
+
+191
+00:12:40.010 --> 00:12:44.410
+Writing to the church at Colossae about the supreme majesty of Jesus Christ,
+
+192
+00:12:44.450 --> 00:12:48.370
+Paul writes in Colossians chapter 1 verses 16 and 17,
+
+193
+00:12:48.410 --> 00:12:51.010
+for by him all things were created,
+
+194
+00:12:51.050 --> 00:12:53.990
+in heaven and on earth, visible and invisible.
+
+195
+00:12:54.490 --> 00:12:57.690
+All things were created through him and for him.
+
+196
+00:12:57.730 --> 00:13:03.290
+And he is before all things, and in him all things hold together.
+
+197
+00:13:03.330 --> 00:13:06.710
+Listen to those words in their true biblical context.
+
+198
+00:13:07.170 --> 00:13:10.410
+In him all things hold together.
+
+199
+00:13:10.450 --> 00:13:14.810
+Scripture teaches that God didn't just wind up creation like a toy clock and
+
+200
+00:13:14.850 --> 00:13:18.210
+walk away. Right now, moment by moment,
+
+201
+00:13:18.250 --> 00:13:23.010
+Jesus Christ actively sustains the very laws of physics and the atomic bonds
+
+202
+00:13:23.050 --> 00:13:26.530
+holding every atom of carbon, iron, and oxygen together.
+
+203
+00:13:27.410 --> 00:13:31.250
+That is why Christians should never be afraid of deep science,
+
+204
+00:13:31.290 --> 00:13:36.490
+chemistry, or technology. In fact, many of history's greatest scientists,
+
+205
+00:13:36.530 --> 00:13:39.290
+men like Isaac Newton, chemist Robert Boyle,
+
+206
+00:13:39.330 --> 00:13:42.050
+and electromagnetism pioneer Michael Faraday,
+
+207
+00:13:42.090 --> 00:13:46.410
+were devoted believers who did groundbreaking experiments precisely because
+
+208
+00:13:46.450 --> 00:13:49.850
+they trusted that a wise creator built an orderly,
+
+209
+00:13:49.890 --> 00:13:51.110
+understandable world.
+
+210
+00:13:51.890 --> 00:13:55.210
+As King Solomon wrote in Proverbs chapter 25 verse 2,
+
+211
+00:13:55.250 --> 00:13:58.090
+it is the glory of God to conceal things,
+
+212
+00:13:58.130 --> 00:14:00.530
+but the glory of kings is to search them out.
+
+213
+00:14:01.370 --> 00:14:05.090
+Just as a wise ruler diligently investigates the facts,
+
+214
+00:14:05.130 --> 00:14:09.170
+God delights when Thaniel, Griz, Haddie, James,
+
+215
+00:14:09.210 --> 00:14:14.050
+Laila, and Ben use the sharp, curious minds he gave you to study how
+
+216
+00:14:14.090 --> 00:14:17.730
+his world works, mastering every skill with excellence,
+
+217
+00:14:17.770 --> 00:14:20.590
+helping others in need, and giving glory to God.
+
+218
+00:14:21.850 --> 00:14:24.110
+See you at Gramps' workbench for episode two.

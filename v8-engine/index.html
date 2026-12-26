@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Gramps' V8 Speed Shop — Interactive Build Theater & 3D Knock-Down Engine Lab</title>
+<style>
+  :root {
+    --bg-deep: #060c15;
+    --bg-panel: #0d1828;
+    --bg-card: #132338;
+    --bg-hover: #1a304c;
+    --gold: #ebb644;
+    --gold-soft: rgba(235, 182, 68, 0.17);
+    --cyan: #5ad8ff;
+    --cyan-soft: rgba(90, 216, 255, 0.15);
+    --emerald: #38e595;
+    --emerald-soft: rgba(56, 229, 149, 0.15);
+    --coral: #ff5a4e;
+    --coral-soft: rgba(255, 90, 78, 0.15);
+    --text-main: #f4f8fc;
+    --text-muted: #a8c0d8;
+    --border: rgba(130, 175, 220, 0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 20% 0%, #10233a 0%, var(--bg-deep) 70%);
+    color: var(--text-main);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  header {
+    background: rgba(7, 14, 24, 0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .brand-kicker {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .brand-title { font-size: 21px; font-weight: 800; }
+  .crew-sub { font-size: 12.5px; color: var(--cyan); font-weight: 600; }
+
+  .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--bg-card);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+  .tab-btn.active {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .toggles-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-pill input { accent-color: var(--gold); cursor: pointer; transform: scale(1.1); }
+
+  .container {
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: 20px 24px 52px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Dynamic Non-Overlapping Theater Layout */
+  .theater-top {
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    gap: 20px;
+    align-items: stretch;
+    transition: all 0.2s ease;
+  }
+  .theater-top.notes-hidden {
+    grid-template-columns: 1fr;
+  }
+  .theater-top.notes-hidden #liveStudyDrawer {
+    display: none;
+  }
+  @media (max-width: 1180px) {
+    .theater-top { grid-template-columns: 1fr; }
+  }
+
+  .player-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .scene-banner {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .scene-banner.hidden { display: none; }
+  .scene-banner-title { font-size: 16px; font-weight: 800; color: #fff; }
+  .scene-banner-ref {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    background: var(--cyan-soft);
+    border: 1px solid var(--cyan);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .video-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  }
+  .video-stage.rounded-all { border-radius: 14px; }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+
+  /* Dedicated Below-Video Subtitle Tray (NEVER touches video pixels!) */
+  .subtitle-tray {
+    background: #091320;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    min-height: 64px;
+    padding: 11px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .subtitle-tray.hidden { display: none; }
+
+  /* Live Docked Study & Manual Card Drawer (Outside Video!) */
+  .study-drawer {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .manual-mat {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .manual-mat.hidden { display: none; }
+  .manual-mat img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .manual-cap {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 0.8px;
+  }
+  .study-heading { font-size: 18px; font-weight: 800; color: #fff; border-top: 1px solid var(--border); padding-top: 12px; }
+  .study-bullets {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    font-size: 13.8px;
+    color: var(--text-muted);
+  }
+  .study-bullets li {
+    background: var(--bg-card);
+    border-left: 3px solid var(--gold);
+    padding: 8px 11px;
+    border-radius: 0 8px 8px 0;
+    color: #e9f2fc;
+  }
+
+  /* Bottom Grid: Checklist + 8-Episode Curriculum */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1180px) {
+    .bottom-grid { grid-template-columns: 1fr; }
+  }
+  .panel-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .panel-card h2 { font-size: 18.5px; margin-bottom: 6px; color: var(--gold); }
+  .panel-card p.sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+  .check-list { display: grid; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .check-item:hover { background: var(--bg-hover); }
+  .check-item.done { border-color: var(--emerald); background: rgba(56, 229, 149, 0.09); }
+  .check-item input { margin-top: 4px; transform: scale(1.25); accent-color: var(--emerald); cursor: pointer; }
+  .check-title { font-weight: 700; font-size: 14.5px; color: #fff; }
+  .check-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .chapter-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+  }
+  .jump-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .jump-chip:hover { background: var(--bg-hover); border-color: var(--cyan); }
+
+  .playlist-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .playlist-header {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ep-list { display: grid; gap: 9px; }
+  .ep-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .ep-card.playing { border-color: var(--gold); background: var(--gold-soft); }
+  .ep-card.locked { opacity: 0.72; }
+  .ep-meta { display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+  .badge-ready { color: var(--emerald); }
+  .badge-queued { color: var(--text-muted); }
+  .ep-name { font-size: 13.8px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .ep-steps { font-size: 12px; color: var(--cyan); font-weight: 600; }
+
+  /* 3D Lab */
+  .lab-grid { display: grid; grid-template-columns: 1fr 380px; gap: 20px; align-items: stretch; }
+  @media (max-width: 1140px) { .lab-grid { grid-template-columns: 1fr; } }
+  .gl-viewport {
+    position: relative; width: 100%; height: 700px; background: #060c15;
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: grab;
+  }
+  .gl-viewport:active { cursor: grabbing; }
+  .gl-hint {
+    position: absolute; bottom: 14px; left: 16px; background: rgba(8, 18, 30, 0.88);
+    border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px;
+    font-size: 12.5px; color: var(--text-muted); pointer-events: none;
+  }
+  .lab-controls {
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .ctrl-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .ctrl-group input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preset-btn {
+    background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left;
+  }
+  .preset-btn:hover { background: var(--bg-hover); border-color: var(--cyan); }
+  .preset-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+  .crit-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .crit-tag {
+    display: inline-block; font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+    background: var(--coral-soft); color: var(--coral); border: 1px solid var(--coral);
+  }
+  .crit-tag.win { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+  .crit-card h3 { font-size: 16.5px; margin-bottom: 8px; color: #fff; }
+  .crit-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px; }
+  .crit-card strong { color: var(--text-main); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-kicker">Dr. STEM / Playz 270+ Piece V8 Build Studio</div>
+    <div class="brand-title">Gramps' V8 Speed Shop — Build Theater & 3D Engine Lab</div>
+    <div class="crew-sub">Lead Builder: Thaniel  •  Crew: Griz, Haddie, James, Laila & Ben  •  Supervisor: Gramps</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" data-tab="theater">1. Episode Theater</button>
+    <button class="tab-btn" data-tab="lab3d">2. Interactive 3D Knock-Down V8</button>
+    <button class="tab-btn" data-tab="eagle">3. Engineer's Eagle Eye</button>
+  </div>
+  <div class="toggles-bar">
+    <label class="toggle-pill" title="Show or hide all Study Cards, Titles & Manual Diagrams (never covers the 3D video!)">
+      <input type="checkbox" id="toggleStudyCards" checked />
+      <span>Study Cards & Text</span>
+    </label>
+    <label class="toggle-pill" title="Show or hide spoken subtitles in the dedicated bar below the video">
+      <input type="checkbox" id="toggleSubtitles" checked />
+      <span>Subtitles</span>
+    </label>
+  </div>
+</header>
+
+<div class="container">
+  <!-- TAB 1: EPISODE THEATER -->
+  <section id="tab-theater" class="tab-panel active">
+    <div class="theater-top" id="theaterTop">
+      <div class="player-column">
+        <div class="scene-banner" id="sceneBanner">
+          <div class="scene-banner-title" id="liveSceneTitle">Episode 01 — Welcome to Gramps' V8 Speed Shop</div>
+          <div class="scene-banner-ref" id="liveManualRef">PAGES P.1 – P.7</div>
+        </div>
+        <div class="video-stage" id="videoStageBox">
+          <!-- Plays the 100% Pure Unobstructed 3D Video Stream while Study Cards & Subtitles sit cleanly OUTSIDE the video! -->
+          <video id="mainVideo" controls playsinline preload="metadata" src="./videos/ep01_clean_v4.mp4">
+            <track id="vttTrack" kind="subtitles" srclang="en" label="English" src="./videos/ep01_v4.vtt" />
+          </video>
+        </div>
+        <div class="subtitle-tray" id="subtitleTray">
+          Press Play to begin Episode 01 — Use the top-right switches anytime to turn Study Cards or Subtitles ON/OFF!
+        </div>
+      </div>
+
+      <!-- Docked Right-Hand Live Study & Manual Card Drawer (Zero Overlap With Video!) -->
+      <aside class="study-drawer" id="liveStudyDrawer">
+        <div class="manual-mat" id="liveManualMat">
+          <img id="liveManualImg" src="./assets/manual_crops/cover_v8.png" alt="Manual Diagram" />
+        </div>
+        <div class="manual-cap" id="liveManualCap">DR. STEM / PLAYZ V8 MODEL KIT</div>
+        <div class="study-heading" id="liveNotesHead">Welcome to Gramps' Speed Shop!</div>
+        <ul class="study-bullets" id="liveNotesList">
+          <li>270+ clear & metallic parts build a running 90° V8 scale model.</li>
+          <li>Watch ahead at home, then build together at Gramps' workbench!</li>
+          <li>Gives you lifelong X-ray vision into cars, trucks, mowers & planes.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel-card">
+        <h2>Jump to Any Chapter in Episode 01 (14:27)</h2>
+        <div class="chapter-jumps" id="chapterJumpBar"></div>
+
+        <h2 style="margin-top:20px;">Gramps' Workbench Mission #1 — Pre-Build Checklist (Pages P.1–P.7)</h2>
+        <p class="sub">Check off each shop task at Gramps' workbench before starting Episode 02 (Steps 1–5):</p>
+        <div class="check-list" id="missionList">
+          <label class="check-item">
+            <input type="checkbox" data-key="m1_sort" />
+            <div>
+              <div class="check-title">1. Sort All 270+ Parts Into Organizer Trays (Off the Floor!)</div>
+              <div class="check-desc">Keep big clear housings in the box tray and small candy-colored parts safely in divided compartments (especially around Laila & Ben!).</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="m1_screws" />
+            <div>
+              <div class="check-title">2. Separate Screw B (×56) & Screw C (×49) — and Guard Screw A (×1)!</div>
+              <div class="check-desc">Never mix Screw B and Screw C! Put the single wide-flanged Screw A in its own VIP slot for the Step 20 cooling fan.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="m1_deburr" />
+            <div>
+              <div class="check-title">3. Deburr All 8 Grey Piston Wrist Pins (Page P.6)</div>
+              <div class="check-desc">Lightly file off any tiny 1mm plastic sprue bumps with an emery board / nail file so every pin spins 100% free.</div>
+            </div>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-key="m1_batt" />
+            <div>
+              <div class="check-title">4. Early Prep: Install 3× AA Batteries in the Blue Base (Step 36)</div>
+              <div class="check-desc">Match + / - / + polarity underneath the base, screw the battery door shut, and leave rear cords unplugged while building.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <aside class="playlist-panel">
+        <div class="playlist-header">8-Episode Manual + Science + Bible Curriculum</div>
+        <div class="ep-list">
+          <div class="ep-card playing">
+            <div class="ep-meta"><span class="badge-ready">● EPISODE 01 — READY (14:43)</span><span>PAGES P.1–P.7</span></div>
+            <div class="ep-name">The 270-Piece Puzzle: Steam, Otto, Octane Chemistry & Order</div>
+            <div class="ep-steps">Steam vs. Otto • Electromagnetism • C₈H₁₈ & 1st Law • Psalm 19 & Col 1</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 02 — NEXT</span><span>STEPS 1–5 (P.8–P.10)</span></div>
+            <div class="ep-name">The Backbone: Pistons, Rods & Cross-Plane Crankshaft</div>
+            <div class="ep-steps">Torque • Staggered Banks • Split-Piston Critique • Col 3:23 Integrity</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 03</span><span>PAGES P.3–P.4 + OPEN BLOCK</span></div>
+            <div class="ep-name">Four Strokes of Genius: Suck, Squeeze, Bang, Blow!</div>
+            <div class="ep-steps">720° Otto Cycle • Gas Compression • Eccl 3 & Gal 6:9 Preparation</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 04</span><span>STEPS 6–9 & 12 (P.10–P.13)</span></div>
+            <div class="ep-name">Breathing Fire: Cylinder Heads, 16 Valves & Rocker Arms</div>
+            <div class="ep-steps">Spring Trick • Head Gaskets • Prov 4:23 & James 3 Guarding Gates</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 05</span><span>STEPS 10–11 & 13–18 (P.12–P.15)</span></div>
+            <div class="ep-name">The Mechanical Brain: Camshafts & the 2-to-1 Gear Mystery!</div>
+            <div class="ep-steps">Rocker Flip • Cam Glue Mod • 17:14 Gear Catch • Amos 7 & 2 Tim 2:15</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 06</span><span>STEPS 19–24 (P.16–P.17)</span></div>
+            <div class="ep-name">Taming Heat & Twist: Cooling Fan, 2nd Law & Balancer</div>
+            <div class="ep-steps">2nd Law of Thermodynamics • Screw A • Prov 16:32 Self-Control</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 07</span><span>STEPS 25–35 (P.18–P.22)</span></div>
+            <div class="ep-name">20,000 Volts on Schedule: Distributors, Firing Order & Motor</div>
+            <div class="ep-steps">Plug Wires First Hack • BDC LEDs • 1 Cor 12 Many Parts, One Body</div>
+          </div>
+          <div class="ep-card locked">
+            <div class="ep-meta"><span class="badge-queued">○ EPISODE 08</span><span>STEPS 36–41 (P.23–P.26)</span></div>
+            <div class="ep-name">Lights-Out First Start! Oil, Torque vs. HP & Lift-Off Hood Mod</div>
+            <div class="ep-steps">Tribology Chemistry • Lift-Off Hatch • Exod 31 & Eph 4:28 Service</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 2: INTERACTIVE 3D KNOCK-DOWN V8 LAB -->
+  <section id="tab-lab3d" class="tab-panel">
+    <div class="lab-grid">
+      <div class="gl-viewport" id="labViewport">
+        <div class="gl-hint">Left-Drag: Orbit 360°  •  Scroll Wheel: Zoom  •  Blue = Intake | Amber = Compression | Orange = Power | Grey = Exhaust</div>
+      </div>
+
+      <aside class="lab-controls">
+        <div>
+          <h2 style="color:var(--gold); font-size:19px;">3D Knock-Down V8 Controls</h2>
+          <p style="font-size:13px; color:var(--text-muted);">Pull the Playz V8 apart in mid-air, solo sub-assemblies, or hand-crank through 720°!</p>
+        </div>
+
+        <div class="ctrl-group">
+          <label><span>Knock-Down Explode Slider</span><span id="lblExplode">0%</span></label>
+          <input type="range" id="rngExplode" min="0" max="125" value="0" />
+        </div>
+
+        <div class="ctrl-group">
+          <label><span>Engine Speed (0 = Manual Hand-Crank)</span><span id="lblRpm">750 RPM</span></label>
+          <input type="range" id="rngRpm" min="0" max="2400" value="750" step="25" />
+        </div>
+
+        <div class="ctrl-group">
+          <label><span>Manual Hand-Crank (0° – 720° Otto Cycle)</span><span id="lblDeg">0°</span></label>
+          <input type="range" id="rngDeg" min="0" max="720" value="0" />
+        </div>
+
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--cyan); margin-bottom:8px;">View & Subsystem Layers</div>
+          <div class="preset-grid" id="layerBtns">
+            <button class="preset-btn active" data-mode="normal" data-sub="all">Full Clear V8</button>
+            <button class="preset-btn" data-mode="four_color_roadmap" data-sub="all">4-Color Build Map</button>
+            <button class="preset-btn" data-mode="solo" data-sub="bottom_end">Crank & 8 Pistons</button>
+            <button class="preset-btn" data-mode="solo" data-sub="heads_valves">Heads & 16 Valves</button>
+            <button class="preset-btn" data-mode="solo" data-sub="timing_cooling">Cams, Belt & Fan</button>
+            <button class="preset-btn" data-mode="solo" data-sub="rear_motor">Rear Electric Motor</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--coral); margin-bottom:8px;">Engineer's Eagle Eye: Timing Gear Mode</div>
+          <div class="preset-grid" id="timingBtns">
+            <button class="preset-btn active" data-real="1">Real V8 (2:1 Cam Ratio)</button>
+            <button class="preset-btn" data-real="0">Playz Toy (17:14 Gears!)</button>
+          </div>
+        </div>
+
+        <button class="tab-btn" id="btnResetCam" style="margin-top:auto; text-align:center;">Reset 3D Camera Angle</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TAB 3: ENGINEER'S EAGLE EYE -->
+  <section id="tab-eagle" class="tab-panel">
+    <div class="cards-grid">
+      <div class="crit-card">
+        <span class="crit-tag">SHORTCUT #1 • STEP 16</span>
+        <h3>The 17-vs-14 Timing Gear Mystery</h3>
+        <p><strong>Playz Model:</strong> Crank gear has ~17 teeth and cam gears have ~14 teeth (zero timing marks!), spinning the camshafts <em>faster</em> than the crankshaft!</p>
+        <p><strong>Real 4-Stroke V8:</strong> Every valve opens once every TWO crank spins (720°), so cam gears MUST have <strong>twice as many teeth</strong> as the crank gear (2:1 ratio)!</p>
+      </div>
+      <div class="crit-card">
+        <span class="crit-tag">SHORTCUT #2 • STEPS 25 & 29</span>
+        <h3>Out-of-Sync TDC & BDC Spark Flashes</h3>
+        <p><strong>Playz Model:</strong> Because the rear LED switches ride on those 14-tooth camshafts, some cylinders flash at Top Dead Center while others flash at Bottom Dead Center!</p>
+        <p><strong>Real 4-Stroke V8:</strong> Fires a 20,000-volt spark milliseconds before TDC on the compression stroke in a strict firing order like <code>1-8-4-3-6-5-7-2</code>.</p>
+      </div>
+      <div class="crit-card">
+        <span class="crit-tag win">100% ACCURATE! • STEP 3</span>
+        <h3>Staggered Left & Right Cylinder Banks</h3>
+        <p><strong>Look Down From Above:</strong> One bank of 4 cylinders sits slightly further forward than the opposite bank—just like a real V8, because pairs of connecting rods sit side-by-side on each crank journal!</p>
+      </div>
+      <div class="crit-card">
+        <span class="crit-tag">SHORTCUT #3 • STEP 1</span>
+        <h3>Split Two-Piece Snap-Together Pistons</h3>
+        <p><strong>Playz Model:</strong> Snaps two half-pistons over the wrist pin, leaving a seam across the top.</p>
+        <p><strong>Real 4-Stroke V8:</strong> One solid forged/cast aluminum piece sealed by 3 steel piston rings and side snap-ring circlips.</p>
+      </div>
+      <div class="crit-card">
+        <span class="crit-tag win">FOR GRIZ • CHEMISTRY & THERMO</span>
+        <h3>Octane (C₈H₁₈) & First Law of Thermodynamics</h3>
+        <p><strong>Reaction:</strong> <code>2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O + Heat</code> (producing >1 gallon of pure water vapor per gallon of gas burned!).</p>
+        <p><strong>1st Law:</strong> Stored chemical bond energy transforms into 4,000°F molecular kinetic gas pressure driving mechanical piston work.</p>
+      </div>
+      <div class="crit-card">
+        <span class="crit-tag win">GRAMPS & CREW PRO MODS</span>
+        <h3>CJ Holmes' Two Smart Builder Upgrades</h3>
+        <p><strong>1. Cam Gear Retention (Step 16):</strong> Gramps adds one tiny drop of liquid super glue on the front red cam gear D-shaft tip so the rod never walks backward.</p>
+        <p><strong>2. Lift-Off Inspection Hatch (Steps 40–41):</strong> Bolt the red cover to the clear valley box, but leave out the 4 block screws so you can lift the hood off anytime!</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="./assets/three.min.js"></script>
+<script src="./assets/v8_engine_rig.js"></script>
+<script>
+window.EP01_STUDY_SYNC = {"total_duration": 866.5, "chapter_jumps": [{"start": 0.0, "end": 49.5, "scene_id": "S01_WELCOME_SPEED_SHOP", "title": "Welcome to Gramps' V8 Speed Shop", "manual_ref": "PAGES P.1 \u2013 P.7"}, {"start": 49.5, "end": 133.0, "scene_id": "S02_STEAM_VS_INTERNAL_COMBUSTION", "title": "External Steam vs. 1876 Otto Internal Combustion", "manual_ref": "PAGES P.1 \u2013 P.2"}, {"start": 133.0, "end": 196.75, "scene_id": "S03_PETROL_DIESEL_ELECTRIC", "title": "Electric Magnetism vs. Petrol Spark vs. Diesel Squeeze", "manual_ref": "MANUAL PAGE P.2"}, {"start": 196.75, "end": 294.75, "scene_id": "S03B_CHEMISTRY_AND_THERMODYNAMICS", "title": "Chemistry & Thermodynamics: Octane (C\u2088H\u2081\u2088) & the First Law", "manual_ref": "CHEMISTRY & PHYSICS LAB"}, {"start": 294.75, "end": 350.0, "scene_id": "S04_EAGLE_EYE_ELECTRIC_DRIVE", "title": "Engineer's Eagle Eye #1: Rear Electric Motor & Gear Clue", "manual_ref": "STEPS 16 & 27"}, {"start": 350.0, "end": 418.0, "scene_id": "S05_WHY_FOLD_INTO_A_V8", "title": "1902 History & Geometry: Why Fold 8 Cylinders Into a 90\u00b0 V?", "manual_ref": "V8 ARCHITECTURE"}, {"start": 418.0, "end": 475.75, "scene_id": "S06_KNOCKDOWN_SUBSYSTEM_TOUR", "title": "4-Layer Knock-Down Tour of Pages P.5\u2013P.7", "manual_ref": "PAGES P.5 \u2013 P.7"}, {"start": 475.75, "end": 541.25, "scene_id": "S07_SCREW_TRAP_AND_TRAYS", "title": "Pro Builder Lesson #1: The Screw B / C / A Trap", "manual_ref": "PAGE P.7 & STEP 20"}, {"start": 541.25, "end": 607.75, "scene_id": "S08_DEBURRING_AND_PREP", "title": "Pro Builder Lesson #2: Deburring & Early Battery Prep", "manual_ref": "PAGE P.6 & STEP 36"}, {"start": 607.75, "end": 655.25, "scene_id": "S09_MISSION_1_CHECKLIST", "title": "Gramps' Workbench Mission #1 & Episode 02 Preview", "manual_ref": "PRE-BUILD CHECKLIST"}, {"start": 655.25, "end": 866.5, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "Biblical Reflection: The Creator & Sustainer of Orderly Laws", "manual_ref": "PSALM 19 \u2022 COL 1 \u2022 PROV 25"}], "chapters": [{"start": 0.0, "end": 20.75, "scene_id": "S01_WELCOME_SPEED_SHOP", "title": "Welcome to Gramps' V8 Speed Shop!", "manual_ref": "MANUAL PAGES P.1 \u2013 P.7", "crop_rel": "./assets/manual_crops/cover_v8.png", "crop_cap": "DR. STEM / PLAYZ V8 MODEL ENGINE", "notes_head": "Meet the Speed Shop Build Crew", "bullets": ["Lead Builder: Thaniel  \u2022  Supervisor: Gramps!", "Shop Crew: Griz, Haddie, James, Laila & Ben.", "Watch ahead at home, then build together at Gramps' workbench!"]}, {"start": 20.75, "end": 31.25, "scene_id": "S01_WELCOME_SPEED_SHOP", "title": "More Than 270 Precision Engine Parts", "manual_ref": "COMPONENT SPREAD P.7", "crop_rel": "./assets/manual_crops/p07_components_full.png", "crop_cap": "270+ CLEAR, METALLIC & RUBBER PARTS", "notes_head": "What's Inside Your V8 Box?", "bullets": ["Clear acrylic 90\u00b0 cylinder block, heads & front timing cover.", "Red timing gears, rocker arms, toothed rubber belt & 16 valve springs.", "Rear electric drive motor, 8 red spark LEDs & steel fasteners."]}, {"start": 31.25, "end": 49.5, "scene_id": "S01_WELCOME_SPEED_SHOP", "title": "Building Lifelong X-Ray Vision for Engines", "manual_ref": "HOW REAL ENGINES RUN", "crop_rel": "./assets/manual_crops/cover_v8.png", "crop_cap": "TRANSPARENT RUNNING 90\u00b0 V8", "notes_head": "See Straight Inside Real Metal", "bullets": ["Assemble every moving linkage from the inside out with your own hands.", "Every time a pickup truck, mower, race car, or prop plane roars to life,", "you'll picture the exact pistons, cams & valves moving inside!"]}, {"start": 49.5, "end": 85.5, "scene_id": "S02_STEAM_VS_INTERNAL_COMBUSTION", "title": "External Combustion: Steam Locomotives", "manual_ref": "MANUAL PAGES P.1 \u2013 P.2", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "PAGES P.1\u2013P.2 \u2014 ENGINE FUNDAMENTALS", "notes_head": "Why Steam Was Called 'External'", "bullets": ["Roaring wood or coal fire burned OUTSIDE in an open firebox.", "Boiled a giant water tank into steam, piped to a piston & drive wheel.", "Took up to 45 minutes of boiling before the train could even move!"]}, {"start": 85.5, "end": 117.5, "scene_id": "S02_STEAM_VS_INTERNAL_COMBUSTION", "title": "Nicolaus Otto (1876) & 'Otto' vs. 'Automobile'", "manual_ref": "1876 OTTO FOUR-STROKE", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "OTTO CYCLE vs. GREEK/LATIN ROOT", "notes_head": "History's Happiest Word Coincidence", "bullets": ["1876: German inventor Nicolaus Otto (O-T-T-O) perfected the 4-stroke engine.", "'Automobile' comes from Greek autos (self) + Latin mobilis (moving)!", "Not named after Otto \u2014 yet Otto's 4-stroke engine made automobiles possible!"]}, {"start": 117.5, "end": 133.0, "scene_id": "S02_STEAM_VS_INTERNAL_COMBUSTION", "title": "Trapping Fire Inside a Sealed Cylinder", "manual_ref": "INSTANT PISTON HAMMER", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "SEALED CYLINDER + SLIDING PISTON", "notes_head": "How Internal Combustion Works", "bullets": ["Combustion = super-fast fuel burn; Internal = trapped INSIDE the cylinder!", "Hot expanding gas hammers the sliding piston straight down.", "Delivers instant spinning crankshaft power in a split second!"]}, {"start": 133.0, "end": 155.75, "scene_id": "S03_PETROL_DIESEL_ELECTRIC", "title": "1. Electric Motor: Electromagnetic Push & Pull", "manual_ref": "ELECTROMAGNETISM", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "PAGE P.2 \u2014 ELECTRIC vs. COMBUSTION", "notes_head": "Invisible Magnetic Forces at Work", "bullets": ["Battery current flows through copper stator wire coils.", "Coils flip North (Red) & South (Blue) magnetic poles every half-turn.", "Opposite poles PULL (N\u2192S) & like poles PUSH to spin the rotor silently!"]}, {"start": 155.75, "end": 169.75, "scene_id": "S03_PETROL_DIESEL_ELECTRIC", "title": "2. Gasoline ('Petrol') Engine: Spark Ignition", "manual_ref": "~10:1 SQUEEZE + SPARK", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "PAGE P.2 \u2014 PETROL SPARK IGNITION", "notes_head": "Like the V8 We're Building!", "bullets": ["Mixes incoming air with a fine mist of gasoline vapor.", "Piston squeezes the fuel-air charge roughly 10-to-1.", "Spark plug fires a miniature 20,000-volt lightning bolt to light it!"]}, {"start": 169.75, "end": 196.75, "scene_id": "S03_PETROL_DIESEL_ELECTRIC", "title": "3. Heavy-Duty Diesel: NO Spark Plugs Needed!", "manual_ref": "20:1 SQUEEZE > 1,000\u00b0F", "crop_rel": "./assets/manual_crops/p02_intro_electric_petrol_diesel.png", "crop_cap": "PAGE P.2 \u2014 DIESEL AUTO-IGNITION", "notes_head": "Bulldozers, Tractors & 18-Wheelers", "bullets": ["A true diesel engine has ZERO spark plugs!", "Pistons squeeze pure air 20-to-1 \u2014 heating the air itself past 1,000\u00b0F!", "The instant diesel mist sprays into that scorching air, it self-ignites!"]}, {"start": 196.75, "end": 230.0, "scene_id": "S03B_CHEMISTRY_AND_THERMODYNAMICS", "title": "Gasoline Chemistry: Octane (C\u2088H\u2081\u2088) Chains", "manual_ref": "HYDROCARBON MOLECULES", "crop_rel": null, "crop_cap": "OCTANE: 8 CARBONS + 18 HYDROGENS", "notes_head": "Where '87 / 93 Octane' Comes From!", "bullets": ["Hydrocarbons are molecules built strictly from Carbon & Hydrogen atoms.", "Octane (C\u2088H\u2081\u2088) links 8 Carbon atoms to 18 Hydrogen atoms.", "Chemical potential energy is locked tightly inside those C\u2013H & C\u2013C bonds!"]}, {"start": 230.0, "end": 264.0, "scene_id": "S03B_CHEMISTRY_AND_THERMODYNAMICS", "title": "2 C\u2088H\u2081\u2088 + 25 O\u2082  \u2192  16 CO\u2082 + 18 H\u2082O + Heat!", "manual_ref": "EXOTHERMIC COMBUSTION", "crop_rel": null, "crop_cap": "27 GAS MOLECULES IN \u2192 34 OUT!", "notes_head": "Why Cold Tailpipes Drip Real Water!", "bullets": ["Oxygen (O\u2082) breaks C\u2013H bonds and forms CO\u2082 + real H\u2082O water vapor!", "Burning 1 gallon of gasoline makes over 1 gallon of pure H\u2082O (winter tailpipe steam!).", "27 reactant gas molecules expand into 34 superheated product molecules!"]}, {"start": 264.0, "end": 294.75, "scene_id": "S03B_CHEMISTRY_AND_THERMODYNAMICS", "title": "The First Law of Thermodynamics in Action", "manual_ref": "1ST LAW OF THERMO", "crop_rel": null, "crop_cap": "CHEMICAL BONDS \u2192 HEAT \u2192 PISTON WORK", "notes_head": "Energy Never Appears From Nothing", "bullets": ["1st Law: Energy is never created or destroyed \u2014 it only transforms!", "1. Stored Chemical Bond Energy inside Octane (C\u2088H\u2081\u2088) + Oxygen (O\u2082)", "2. Transforms into 4,000\u00b0F Thermal Gas Molecules slamming the piston", "3. Transforms into Mechanical Spinning Work at the crankshaft!"]}, {"start": 294.75, "end": 325.75, "scene_id": "S04_EAGLE_EYE_ELECTRIC_DRIVE", "title": "Real 4,000\u00b0F Metal V8 vs. Clear Acrylic Model", "manual_ref": "MECHANICAL DETECTIVE", "crop_rel": "./assets/manual_crops/cover_v8.png", "crop_cap": "WHY OUR CLEAR CYLINDERS DON'T MELT!", "notes_head": "Spotting Smart Model Shortcuts", "bullets": ["We'll compare every single kit part against a real metal V8 engine.", "Real 4,000\u00b0F gasoline explosions would melt clear plastic in 2 seconds!", "Clear acrylic gives us 360\u00b0 X-ray vision of all 8 pistons & 16 valves."]}, {"start": 325.75, "end": 340.5, "scene_id": "S04_EAGLE_EYE_ELECTRIC_DRIVE", "title": "Step 27: Rear 4.5V Drive Motor & 8 Spark LEDs", "manual_ref": "STEP 27 (PAGE P.19)", "crop_rel": "./assets/manual_crops/p19_step27_rear_motor.png", "crop_cap": "STEP 27 \u2014 REAR ELECTRIC GEARBOX MOTOR", "notes_head": "How Our Kit Spins Safely", "bullets": ["Step 27 bolts a geared 4.5V DC electric motor onto the rear crankshaft.", "8 tiny red LED bulbs flash inside the cylinders to represent spark plugs.", "Lets us study every moving V8 linkage safely right on Gramps' table!"]}, {"start": 340.5, "end": 350.0, "scene_id": "S04_EAGLE_EYE_ELECTRIC_DRIVE", "title": "Sneak Peek Mystery: Count Step 16's Red Gears!", "manual_ref": "STEP 16 (PAGE P.14)", "crop_rel": "./assets/manual_crops/p14_step16_timing_gears.png", "crop_cap": "STEP 16 \u2014 ~17T CRANK vs. ~14T CAM?!", "notes_head": "Can You Spot the Toy Gear Shortcut?", "bullets": ["Unobstructed front view: Crank gear (~17 teeth) vs. Cam gears (~14 teeth)!", "Real 4-stroke V8 cam gears MUST have TWICE as many teeth (2:1 ratio)!"]}, {"start": 350.0, "end": 366.75, "scene_id": "S05_WHY_FOLD_INTO_A_V8", "title": "Why 8 Cylinders? Single-Cylinder Limits", "manual_ref": "1-CYLINDER (720\u00b0)", "crop_rel": "./assets/manual_crops/p07_blue_base_and_housings.png", "crop_cap": "WHY FOLD 8 CYLINDERS INTO A 90\u00b0 V?", "notes_head": "One Power Punch Every Two Spins", "bullets": ["A 1-cylinder push mower only fires ONCE every 2 full crank turns (720\u00b0).", "Fine for cutting grass \u2014 too choppy and weak for heavy vehicles or planes!"]}, {"start": 366.75, "end": 387.25, "scene_id": "S05_WHY_FOLD_INTO_A_V8", "title": "The Straight-Eight (Inline-8) Length Problem", "manual_ref": "1920s INLINE-8", "crop_rel": "./assets/manual_crops/p07_blue_base_and_housings.png", "crop_cap": "8 CYLINDERS IN ONE LONG ROW", "notes_head": "Smooth \u2014 But Over 4 Feet Long!", "bullets": ["Lining up 8 cylinders in one straight row stretched over 4 feet long!", "Heavy cast-iron block wouldn't fit normal engine bays.", "Its super-long crankshaft twisted under load like a licorice stick!"]}, {"start": 387.25, "end": 418.0, "scene_id": "S05_WHY_FOLD_INTO_A_V8", "title": "L\u00e9on Levavasseur's 1902 Folded 90\u00b0 V8", "manual_ref": "90\u00b0 V8 GEOMETRY", "crop_rel": "./assets/manual_crops/p07_blue_base_and_housings.png", "crop_cap": "CLEAR 90\u00b0 V-BLOCK (PAGE P.7)", "notes_head": "Half the Length & Rock-Solid Stiff!", "bullets": ["1902: French inventor L\u00e9on Levavasseur patented the 90\u00b0 V8 for airplanes!", "Splits 8 cylinders into two 4-cylinder banks tilted 90\u00b0 apart like a book.", "All 8 pistons share ONE short, ultra-stiff crankshaft at the bottom of the V!"]}, {"start": 418.0, "end": 440.0, "scene_id": "S06_KNOCKDOWN_SUBSYSTEM_TOUR", "title": "1. Bottom End: Crankshaft, 8 Pistons & Rods", "manual_ref": "PAGE P.6 & P.7", "crop_rel": "./assets/manual_crops/p06_top_pistons_pins_sprue.png", "crop_cap": "PAGE P.6 \u2014 8 PISTONS, PINS & CONNECTING RODS", "notes_head": "Gold Layer: Rotating Backbone", "bullets": ["Pages P.5\u2013P.7 group all 270+ parts into 4 inside-out build systems.", "1. GOLD: 4-throw crankshaft, 8 split pistons, wrist pins & rods in clear V-block."]}, {"start": 440.0, "end": 453.25, "scene_id": "S06_KNOCKDOWN_SUBSYSTEM_TOUR", "title": "2. Breathing Heads: 16 Valves, Springs & Rockers", "manual_ref": "PAGES P.5 \u2013 P.6", "crop_rel": "./assets/manual_crops/p06_bottom_valves_cam_lobes_sprue.png", "crop_cap": "PAGE P.6 \u2014 16 VALVES & CAMSHAFT LOBES", "notes_head": "Cyan Layer: Cylinder Heads 1\u20134 & 5\u20138", "bullets": ["2. CYAN: Twin clear cylinder heads numbered 1\u20134 (Left) and 5\u20138 (Right).", "Holds 16 spring-loaded intake/exhaust valves + 16 bright-red rocker arms!"]}, {"start": 453.25, "end": 464.25, "scene_id": "S06_KNOCKDOWN_SUBSYSTEM_TOUR", "title": "3. Mechanical Brain: Twin Cams, Belt & Fan", "manual_ref": "MANUAL PAGE P.5", "crop_rel": "./assets/manual_crops/p05_components_gears_strips.png", "crop_cap": "PAGE P.5 \u2014 RED TIMING GEARS & ROCKERS", "notes_head": "Emerald Layer: Front Timing & Cooling", "bullets": ["3. EMERALD: Twin overhead camshafts, red timing gears & toothed belt.", "Driven up front behind the spinning 7-blade cooling fan!"]}, {"start": 464.25, "end": 475.75, "scene_id": "S06_KNOCKDOWN_SUBSYSTEM_TOUR", "title": "4. Ignition, Manifolds & Blue Sound Base", "manual_ref": "MANUAL PAGE P.7", "crop_rel": "./assets/manual_crops/p07_components_full.png", "crop_cap": "PAGE P.7 \u2014 DISTRIBUTORS, WIRES, TOP & BASE", "notes_head": "Coral Layer: Spark, Air & Test Stand", "bullets": ["4. CORAL: Twin rear ignition distributors + 8 red LED spark plug wires.", "Handed black exhaust manifolds, red top intake cover & blue battery base!"]}, {"start": 475.75, "end": 501.5, "scene_id": "S07_SCREW_TRAP_AND_TRAYS", "title": "Use Divided Trays \u2014 Keep Parts Off the Floor!", "manual_ref": "WORKBENCH SAFETY", "crop_rel": "./assets/manual_crops/p07_components_full.png", "crop_cap": "SORT LARGE HOUSINGS vs. SMALL PARTS", "notes_head": "Protect Tiny Parts Around Laila & Ben", "bullets": ["Keep large clear housings in the kit's plastic box tray.", "Sort small candy-colored gears, pins & screws into a divided organizer box.", "Keeps tiny parts safely off the floor \u2014 especially when Laila & Ben visit!"]}, {"start": 501.5, "end": 522.0, "scene_id": "S07_SCREW_TRAP_AND_TRAYS", "title": "Never Mix Screw B (\u00d756) & Screw C (\u00d749)!", "manual_ref": "PAGE P.7 SCREWS", "crop_rel": "./assets/manual_crops/p07_screws_abc_zoom.png", "crop_cap": "PAGE P.7 \u2014 SCREW B (\u00d756) vs. SCREW C (\u00d749)", "notes_head": "Label Two Separate Compartments Now", "bullets": ["Screw B (\u00d756, larger) bolts main block halves, heads, base & rear motor.", "Screw C (\u00d749, slightly smaller) fastens delicate rod caps, rockers & covers.", "They look super similar at a glance \u2014 NEVER dump those two bags together!"]}, {"start": 522.0, "end": 541.25, "scene_id": "S07_SCREW_TRAP_AND_TRAYS", "title": "Guard Screw A (\u00d7 1 ONLY!) for Step 20's Fan", "manual_ref": "STEP 20 (PAGE P.16)", "crop_rel": "./assets/manual_crops/p16_step20_fan_screw_a.png", "crop_cap": "STEP 20 (P.16) \u2014 SINGLE SCREW A FAN HUB", "notes_head": "Spot Its Wide Built-In Washer Collar", "bullets": ["There is ONLY ONE Screw A in the entire 270-piece box!", "Recognize it instantly by its wide built-in round washer flange.", "Lock Screw A in a VIP slot until Step 20 to hold your spinning cooling fan!"]}, {"start": 541.25, "end": 577.5, "scene_id": "S08_DEBURRING_AND_PREP", "title": "Deburring the 8 Grey Wrist Pins & 16 Cam Lobes", "manual_ref": "MANUAL PAGE P.6", "crop_rel": "./assets/manual_crops/p06_top_pistons_pins_sprue.png", "crop_cap": "PAGE P.6 \u2014 TWISTING PINS OFF SPRUE RACKS", "notes_head": "Why a 1mm Plastic Burr Jams Pistons", "bullets": ["Twisting parts off molded plastic trees leaves a tiny 1mm nub ('burr').", "One rough burr on the 8 wrist pins or 16 cam lobes can bind the engine!", "Lightly sand sprue nubs smooth with a nail file / emery board on Gramps' bench."]}, {"start": 577.5, "end": 589.75, "scene_id": "S08_DEBURRING_AND_PREP", "title": "Small Magnetized Blue Screwdriver & Soft Threads", "manual_ref": "PAGE P.7 & STEP 2", "crop_rel": "./assets/manual_crops/p07_blue_screwdriver_zoom.png", "crop_cap": "KIT'S MAGNETIZED BLUE SCREWDRIVER (\u00d7 1)", "notes_head": "Finger-Snug Torque \u2014 Never Strip Plastic!", "bullets": ["Lightly magnetized Phillips tip holds tiny steel screws steady for alignment!", "Compact blue handle prevents over-tightening & stripping soft plastic threads.", "Stop turning the instant a screw seats snug and flush!"]}, {"start": 589.75, "end": 607.75, "scene_id": "S08_DEBURRING_AND_PREP", "title": "Flip Blue Base & Load 3\u00d7 AA Batteries Now", "manual_ref": "STEP 36 \u2192 PRE-STEP 1", "crop_rel": "./assets/manual_crops/p23_step36_batteries.png", "crop_cap": "STEP 36 (P.23) \u2014 3\u00d7 AA (+ / \u2212 / +) POLARITY", "notes_head": "Why Load Batteries Before Step 1?", "bullets": ["Flipping the bare blue base upside down now avoids crushing the fan at Step 36!", "Insert 3 fresh AA batteries matching alternating + / \u2212 / + symbols.", "Screw battery door shut & LEAVE REAR CORDS UNPLUGGED during assembly!"]}, {"start": 607.75, "end": 635.5, "scene_id": "S09_MISSION_1_CHECKLIST", "title": "Three Prep Steps Before Starting Episode 02", "manual_ref": "MISSION #1 READY", "crop_rel": "./assets/manual_crops/cover_v8.png", "crop_cap": "GRAMPS' WORKBENCH PREP CHECKLIST", "notes_head": "Complete These 3 Steps Together:", "bullets": ["1. Sort parts into divided trays; separate Screw B & C; guard Screw A (\u00d71)!", "2. Twist off & smooth all 8 grey piston wrist pins until 0.0mm burr remains.", "3. Load 3 fresh AA batteries into the blue base (leave cords unplugged!)."]}, {"start": 635.5, "end": 655.25, "scene_id": "S09_MISSION_1_CHECKLIST", "title": "Preview: Crankshaft, 8 Pistons & Split Pistons?!", "manual_ref": "STEP 1 (PAGE P.8)", "crop_rel": "./assets/manual_crops/p08_step01_split_piston.png", "crop_cap": "STEP 1 (PAGE P.8) \u2014 2-PIECE SPLIT PISTON", "notes_head": "Next Time at Gramps' Workbench", "bullets": ["Episode 02 covers Steps 1\u20135: bolting all 8 pistons onto the 90\u00b0 crankshaft!", "Eagle Eye Critique: Why no real engine could survive with a split 2-piece piston!", "First \u2014 stay tuned right now for today's closing Biblical Reflection."]}, {"start": 655.25, "end": 699.25, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "Every Gear & Thread Points to an Intelligent Designer", "manual_ref": "GOD AS DESIGNER", "crop_rel": null, "crop_cap": "270 PRECISION PARTS vs. RANDOM ACCIDENT", "notes_head": "Design, Purpose & Craftsmanship", "bullets": ["No tornado blowing through a plastic factory could form 270 precision V8 parts!", "Every gear tooth, screw thread & linkage unmistakably reveals a Designer.", "Every purposeful machine points straight to an intelligent Mind."]}, {"start": 699.25, "end": 726.5, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "From Subatomic Particles to the Milky Way & Beyond", "manual_ref": "38 ORDERS OF SCALE", "crop_rel": null, "crop_cap": "ATOMS \u2192 MOLECULES \u2192 EARTH \u2192 SUN \u2192 MILKY WAY", "notes_head": "One Dependable Mathematical Order", "bullets": ["10\u207b\u00b9\u2075 m Nucleus & Carbon Atom \u2192 10\u207b\u2079 m C\u2088H\u2081\u2088 Hydrocarbon Bonds.", "10\u2077 m Earth & Magnetic Field \u2192 10\u00b9\u00b2 m Blazing Sun & 8 Planets.", "10\u00b2\u00b9\u201310\u00b2\u00b3 m Spiral Milky Way & Billions of Distant Galaxies \u2014 all obeying the exact same mathematical laws every single second!"]}, {"start": 726.5, "end": 756.5, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "Creation Pours Out Evidence of God's Wisdom", "manual_ref": "PSALM 19:1\u20132", "crop_rel": null, "crop_cap": "KING DAVID \u2022 PSALM 19:1\u20132 (IN CONTEXT)", "notes_head": "Scripture Reading \u2014 Psalm 19:1\u20132", "bullets": ["\u201cThe heavens declare the glory of God, and the sky above proclaims his handiwork.", "Day to day pours out speech, and night to night reveals knowledge.\u201d", "In context: Physical creation is like an open book testifying daily to its wise Maker!"]}, {"start": 756.5, "end": 813.0, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "Christ Both Created & Actively Sustains All Things", "manual_ref": "COLOSSIANS 1:16\u201317", "crop_rel": null, "crop_cap": "APOSTLE PAUL \u2022 COLOSSIANS 1:16\u201317", "notes_head": "\u201cIn Him All Things Hold Together\u201d", "bullets": ["\u201cFor by him [Christ] all things were created, in heaven and on earth, visible and invisible... all things were created through him and for him.", "And he is before all things, and in him all things hold together.\u201d", "God didn't wind up creation and walk away \u2014 Christ sustains every law & atomic bond right now!"]}, {"start": 813.0, "end": 866.5, "scene_id": "S10_BIBLE_LESSON_CREATOR_OF_ORDER", "title": "Searching Out God's World With Curious Minds", "manual_ref": "PROVERBS 25:2", "crop_rel": null, "crop_cap": "SOLOMON \u2022 NEWTON \u2022 BOYLE \u2022 FARADAY", "notes_head": "Master Science & Serve Others Well!", "bullets": ["Believers like Isaac Newton, chemist Robert Boyle & Michael Faraday pioneered science trusting in a wise, orderly Creator.", "Proverbs 25:2 \u2014 \u201cIt is the glory of God to conceal things, but the glory of kings is to search them out.\u201d", "Use the sharp minds & hands God gave you to master skills, help others & glorify God!"]}], "subtitles": [{"s": 1.12, "e": 4.12, "t": "Welcome to Gramps' V8 Speed Shop."}, {"s": 4.16, "e": 7.0, "t": "Whether you're watching this at home, getting fired up for Build Day,"}, {"s": 7.04, "e": 10.2, "t": "hey Thaniel, and hey Griz, Haddie, James,"}, {"s": 10.24, "e": 12.76, "t": "Laila, and Ben, if you're watching along too,"}, {"s": 12.8, "e": 16.16, "t": "or you're already pulled up to the workbench at Gramps' house,"}, {"s": 16.2, "e": 20.34, "t": "you are about to build one of the coolest machines humans ever invented."}, {"s": 20.84, "e": 26.12, "t": "Inside this box are more than 270 pieces of clear plastic,"}, {"s": 26.16, "e": 31.28, "t": "gears, belts, valve springs, wires, and tiny steel screws."}, {"s": 31.32, "e": 35.4, "t": "Once you build this V8 engine from the inside out with your own hands,"}, {"s": 35.44, "e": 38.46, "t": "you're going to have X-ray vision for the rest of your life."}, {"s": 38.92, "e": 40.8, "t": "Every time you hear a pickup truck,"}, {"s": 40.84, "e": 45.08, "t": "a lawn mower, a race car, or a propeller airplane roar to life,"}, {"s": 45.12, "e": 48.5, "t": "your brain will picture exactly what's moving inside the metal."}, {"s": 50.16, "e": 54.36, "t": "Before we touch a screwdriver, let's follow pages one and two of your instruction"}, {"s": 54.4, "e": 56.92, "t": "manual and answer the biggest question of all."}, {"s": 56.96, "e": 61.04, "t": "What do the words internal combustion actually mean?"}, {"s": 61.08, "e": 65.72, "t": "For more than a hundred years, early engines like railroad steam locomotives"}, {"s": 65.76, "e": 67.34, "t": "used external combustion."}, {"s": 67.72, "e": 72.28, "t": "You burned a roaring fire of wood or coal in a firebox outside the"}, {"s": 72.32, "e": 76.8, "t": "engine to boil a giant tank of water into pressurized steam,"}, {"s": 76.84, "e": 80.4, "t": "piped that steam into a cylinder to push a piston and spin the drive"}, {"s": 80.44, "e": 84.9, "t": "wheels, and waited up to 45 minutes just to build enough steam to move."}, {"s": 85.8, "e": 90.4, "t": "Then in 1876, a German inventor named Nicolaus Otto,"}, {"s": 90.44, "e": 94.98, "t": "spelled O-T-T-O, perfected a bold four-stroke shortcut."}, {"s": 95.28, "e": 98.52, "t": "And by the way, even though Otto sounds just like auto,"}, {"s": 98.56, "e": 102.2, "t": "the word automobile actually comes from the Greek word autos,"}, {"s": 102.24, "e": 104.76, "t": "meaning self, and the Latin word mobilis,"}, {"s": 104.8, "e": 108.22, "t": "meaning moving, a self-moving vehicle that didn't need a horse."}, {"s": 108.8, "e": 113.92, "t": "Still, since Nicolaus Otto's four-stroke Otto cycle engine made modern automobiles"}, {"s": 113.96, "e": 117.76, "t": "possible, that's one of history's happiest coincidences."}, {"s": 117.8, "e": 121.16, "t": "Combustion simply means burning fuel super fast,"}, {"s": 121.2, "e": 126.28, "t": "and internal means trapping that burst directly inside a sealed metal cylinder"}, {"s": 126.32, "e": 130.92, "t": "so hot, expanding gas shoves a sliding piston straight down like a hammer"}, {"s": 130.96, "e": 132.3, "t": "and makes power instantly."}, {"s": 133.76, "e": 137.96, "t": "Page two of your manual also points out three different ways real vehicles"}, {"s": 138.0, "e": 142.2, "t": "make spinning power, and every good mechanic knows the difference."}, {"s": 142.24, "e": 144.4, "t": "First is an electric motor."}, {"s": 144.44, "e": 148.12, "t": "Electricity from a battery flows through copper wire coils,"}, {"s": 148.16, "e": 153.04, "t": "creating invisible magnetic push and pull forces that spin a shaft silently"}, {"s": 153.08, "e": 155.22, "t": "without burning a single drop of fuel."}, {"s": 156.0, "e": 158.88, "t": "Second is a gasoline or petrol engine,"}, {"s": 158.92, "e": 160.64, "t": "like the V8 we're building."}, {"s": 160.68, "e": 163.68, "t": "It mixes air with a fine mist of gasoline,"}, {"s": 163.72, "e": 167.92, "t": "squeezes it tight, and fires a miniature lightning bolt from a spark plug"}, {"s": 167.96, "e": 169.06, "t": "to light the fireball."}, {"s": 169.92, "e": 174.96, "t": "Third is a heavy-duty diesel engine, the kind rumbling inside big bulldozers,"}, {"s": 175.0, "e": 177.48, "t": "farm tractors, and eighteen-wheelers."}, {"s": 177.52, "e": 180.86, "t": "Believe it or not, a diesel engine has no spark plugs at all."}, {"s": 181.52, "e": 185.8, "t": "Instead, its pistons squeeze pure air 20 to 1,"}, {"s": 185.84, "e": 190.44, "t": "so hard that the air itself heats up past 1,000\u00b0F."}, {"s": 190.48, "e": 194.4, "t": "The instant diesel fuel sprays into that super hot squeezed air,"}, {"s": 194.44, "e": 195.94, "t": "it ignites all by itself."}, {"s": 197.47, "e": 202.51, "t": "Now, if Griz is watching, here is where chemistry and physics team up inside"}, {"s": 202.55, "e": 205.87, "t": "every cylinder, because an engine doesn't run on magic,"}, {"s": 205.91, "e": 210.33, "t": "it runs on hydrocarbon chemistry and the laws of thermodynamics."}, {"s": 211.07, "e": 215.83, "t": "Gasoline is made of hydrocarbon molecules, chains built strictly out of carbon"}, {"s": 215.87, "e": 220.71, "t": "and hydrogen atoms, led by octane, C\u2088H\u2081\u2088,"}, {"s": 220.75, "e": 223.53, "t": "eight carbon atoms bonded to 18 hydrogens."}, {"s": 223.95, "e": 228.59, "t": "That's literally where the 87 or 93 octane rating on a gas pump comes"}, {"s": 228.63, "e": 233.15, "t": "from. When the spark plug snaps, oxygen molecules,"}, {"s": 233.19, "e": 238.19, "t": "O\u2082 from the air, break those bonds and snap together into carbon dioxide and"}, {"s": 238.23, "e": 240.45, "t": "real water vapor, H\u2082O."}, {"s": 241.03, "e": 245.71, "t": "In fact, burning one gallon of gasoline produces more than a gallon of pure"}, {"s": 245.75, "e": 249.07, "t": "water, which is why you see white steam and water dripping out of a"}, {"s": 249.11, "e": 250.73, "t": "cold tailpipe on a winter morning."}, {"s": 251.65, "e": 257.79, "t": "Even better, 27 gas molecules going in rearrange into 34 gas molecules coming"}, {"s": 257.83, "e": 260.79, "t": "out, while releasing an enormous burst of heat,"}, {"s": 260.83, "e": 263.33, "t": "what chemists call an exothermic reaction."}, {"s": 264.11, "e": 268.79, "t": "That's where thermodynamics, the physics of turning heat into mechanical power,"}, {"s": 268.83, "e": 273.55, "t": "takes over. The first law of thermodynamics states that energy can never be"}, {"s": 273.59, "e": 275.81, "t": "created out of nothing or destroyed."}, {"s": 275.93, "e": 281.61, "t": "It only transforms. Our engine unlocks potential energy stored inside octane's"}, {"s": 281.65, "e": 287.01, "t": "chemical bonds, turns it into 4,000\u00b0F thermal energy that sends gas molecules"}, {"s": 287.05, "e": 290.01, "t": "slamming into the piston crown at supersonic speed,"}, {"s": 290.05, "e": 293.51, "t": "and transforms that pressure into spinning mechanical power."}, {"s": 295.47, "e": 298.39, "t": "Now, flip on your engineer's eagle eye,"}, {"s": 298.43, "e": 302.23, "t": "because throughout this series, we are going to play mechanical detective"}, {"s": 302.27, "e": 307.19, "t": "and spot every place where our plastic model matches a real metal V8,"}, {"s": 307.23, "e": 310.37, "t": "and every place where the toy designers took a clever shortcut."}, {"s": 310.95, "e": 314.51, "t": "Shortcut number one is obvious the moment you think about it."}, {"s": 314.55, "e": 320.55, "t": "If we set off real 4,000\u00b0F gasoline explosions inside clear plastic cylinders"}, {"s": 320.59, "e": 325.21, "t": "on Gramps' table, our engine would melt into a pancake in two seconds."}, {"s": 325.85, "e": 330.71, "t": "So, in step 27, we'll bolt a small battery-powered electric motor onto the"}, {"s": 330.75, "e": 334.99, "t": "back of our crankshaft to spin the whole engine safely from behind,"}, {"s": 335.03, "e": 339.27, "t": "while tiny red LED lights flash inside the cylinders to show where the spark"}, {"s": 339.31, "e": 340.09, "t": "plugs fire."}, {"s": 340.67, "e": 344.55, "t": "And wait until episode five, where you'll count the teeth on the red timing"}, {"s": 344.59, "e": 348.83, "t": "gears and catch an even bigger shortcut the toy designers tried to sneak past"}, {"s": 348.87, "e": 349.17, "t": "us."}, {"s": 350.72, "e": 355.92, "t": "Next question. Why does our engine have eight cylinders folded into a V?"}, {"s": 355.96, "e": 360.24, "t": "A single cylinder engine works fine on a push lawnmower because it only needs"}, {"s": 360.28, "e": 364.96, "t": "a modest spin, even though it only gets one power punch every two full"}, {"s": 365.0, "e": 365.98, "t": "turns of the shaft."}, {"s": 366.8, "e": 370.0, "t": "When inventors wanted serious, smooth muscle,"}, {"s": 370.04, "e": 373.28, "t": "they tried lining up eight cylinders in one straight row,"}, {"s": 373.32, "e": 376.16, "t": "called a straight eight or inline eight."}, {"s": 376.2, "e": 380.92, "t": "It ran smoothly all right, but the engine block stretched over 4 feet long,"}, {"s": 380.96, "e": 386.08, "t": "weighed a ton, and that super long crankshaft twisted under load like a licorice"}, {"s": 386.12, "e": 386.58, "t": "stick."}, {"s": 387.3, "e": 393.72, "t": "So, way back in 1902, a brilliant French inventor named L\u00e9on Levavasseur patented"}, {"s": 393.76, "e": 397.74, "t": "the 90\u00b0 V8, originally to power early airplanes."}, {"s": 398.42, "e": 401.14, "t": "By splitting eight cylinders into two rows,"}, {"s": 401.18, "e": 405.94, "t": "called banks, of four cylinders each, tilted 90\u00b0 apart like an open"}, {"s": 405.98, "e": 409.38, "t": "book, all eight pistons share one short,"}, {"s": 409.42, "e": 412.56, "t": "rock solid crankshaft right down at the bottom of the V."}, {"s": 413.18, "e": 417.2, "t": "Half the length, way stiffer, and nonstop overlapping power."}, {"s": 418.72, "e": 421.76, "t": "Open your manual to the component list on pages 5,"}, {"s": 421.8, "e": 428.36, "t": "6, and 7 and watch how all 270 parts group into four clean building"}, {"s": 428.4, "e": 432.96, "t": "blocks. First, in gold at the bottom is the rotating backbone,"}, {"s": 433.0, "e": 436.44, "t": "our four-throw crankshaft, eight pistons, wrist pins,"}, {"s": 436.48, "e": 439.54, "t": "and connecting rods inside the clear V block."}, {"s": 440.08, "e": 444.28, "t": "Second, in cyan on top of each bank are the breathing cylinder heads,"}, {"s": 444.32, "e": 448.12, "t": "numbered one through four on one side and five through eight on the other,"}, {"s": 448.16, "e": 452.94, "t": "holding 16 spring-loaded valves and 16 bright red rocker arms."}, {"s": 453.48, "e": 456.68, "t": "Third, in emerald up front is the mechanical brain,"}, {"s": 456.72, "e": 461.72, "t": "twin overhead camshafts, red timing gears, the toothed rubber timing belt,"}, {"s": 461.76, "e": 464.06, "t": "and the spinning seven-blade cooling fan."}, {"s": 464.48, "e": 468.2, "t": "And fourth, in red are the twin rear ignition distributors,"}, {"s": 468.24, "e": 471.16, "t": "eight spark plug wires, black exhaust manifolds,"}, {"s": 471.2, "e": 474.86, "t": "the red top intake cover, and the blue sound and battery base."}, {"s": 476.43, "e": 480.63, "t": "Now, listen closely because seasoned mechanics who have built this exact kit"}, {"s": 480.67, "e": 484.95, "t": "learned two huge lessons on page seven that will save you and Gramps a"}, {"s": 484.99, "e": 488.85, "t": "ton of headaches. First, use compartmentalized trays."}, {"s": 489.23, "e": 493.15, "t": "Keep the big clear housings in the box tray and sort small parts into"}, {"s": 493.19, "e": 498.43, "t": "a divided organizer box, keeping tiny candy-colored pieces safely off the"}, {"s": 498.47, "e": 501.01, "t": "floor, especially when Laila and Ben are nearby."}, {"s": 501.71, "e": 504.67, "t": "Second, look at the bulk screws on page seven."}, {"s": 504.71, "e": 511.35, "t": "You get 56 screw B fasteners and 49 slightly smaller screw C fasteners."}, {"s": 511.39, "e": 515.03, "t": "At a quick glance, screw B and screw C look super similar,"}, {"s": 515.07, "e": 517.09, "t": "so never dump those two bags together."}, {"s": 517.63, "e": 522.19, "t": "Put screw B and screw C in separate labeled slots right now."}, {"s": 522.23, "e": 524.47, "t": "Even more important, look at the third screw,"}, {"s": 524.51, "e": 526.41, "t": "screw A times one."}, {"s": 526.91, "e": 529.75, "t": "There is only one screw A in the entire box,"}, {"s": 529.79, "e": 534.03, "t": "and you can spot it immediately by its wide built-in washer collar."}, {"s": 534.07, "e": 536.49, "t": "Guard that single screw A like treasure."}, {"s": 536.63, "e": 539.99, "t": "You'll need it at step 20 to hold the spinning cooling fan onto the"}, {"s": 540.03, "e": 540.53, "t": "front cover."}, {"s": 541.73, "e": 546.01, "t": "Pro-builder lesson number two is straight out of a real machine shop,"}, {"s": 546.05, "e": 551.09, "t": "tolerances and deburring. When you twist the plastic parts off their molded"}, {"s": 551.13, "e": 556.25, "t": "racks, especially the eight gray piston pins on page six and the 16 gray"}, {"s": 556.29, "e": 561.57, "t": "cam lobes, they often leave behind a tiny 1mm bump of leftover plastic"}, {"s": 561.61, "e": 562.59, "t": "called a burr."}, {"s": 563.25, "e": 567.45, "t": "One tiny burr doesn't look like much until it jams a piston pin inside"}, {"s": 567.49, "e": 572.01, "t": "its bore. Keep a simple nail file or emery board on Gramps' bench and"}, {"s": 572.05, "e": 576.91, "t": "lightly sand any rough nubs smooth so every pin spins completely free."}, {"s": 577.69, "e": 582.05, "t": "Also, notice the tip of the kit's little blue screwdriver is lightly magnetized"}, {"s": 582.09, "e": 587.45, "t": "to hold tiny screws, and its small handle helps keep strong hands from overtightening"}, {"s": 587.49, "e": 589.31, "t": "and stripping the soft plastic threads."}, {"s": 590.03, "e": 594.19, "t": "Finally, here's a smart early prep step from step 36."}, {"s": 594.23, "e": 597.83, "t": "Before starting step one, flip the blue base upside down,"}, {"s": 597.87, "e": 601.83, "t": "load three fresh AA batteries, matching the plus and minus signs,"}, {"s": 601.87, "e": 605.91, "t": "screw the cover shut, and leave the cords unplugged so your test stand is"}, {"s": 605.95, "e": 607.01, "t": "ready when we need it."}, {"s": 608.37, "e": 612.57, "t": "So here is your workbench mission number one when you step up to Gramps'"}, {"s": 612.61, "e": 616.81, "t": "table. First, unpack and sort your parts into trays,"}, {"s": 616.85, "e": 622.21, "t": "keeping screw B and screw C separated and locking that one special screw A"}, {"s": 622.25, "e": 623.67, "t": "in its own safe spot."}, {"s": 624.29, "e": 629.93, "t": "Second, twist off and smooth the eight gray piston wrist pins until zero plastic"}, {"s": 629.97, "e": 635.03, "t": "burr remains. And third, load three fresh AA batteries into the blue base."}, {"s": 635.75, "e": 639.01, "t": "In episode two, we'll tackle steps one through five,"}, {"s": 639.05, "e": 643.57, "t": "bolting all eight pistons onto the cross-plane crankshaft and discovering"}, {"s": 643.61, "e": 648.23, "t": "why no real engine on Earth could survive with a split two-piece piston."}, {"s": 648.85, "e": 652.21, "t": "Before we finish today though, let's pause for a couple of minutes to look"}, {"s": 652.25, "e": 654.59, "t": "at the biggest engineering truth of all."}, {"s": 656.07, "e": 662.83, "t": "Think for a moment about those 270 parts sitting inside your V8 engine block."}, {"s": 662.87, "e": 665.51, "t": "Imagine if somebody walked into Gramps' garage,"}, {"s": 665.55, "e": 668.67, "t": "looked at the clear cylinder block, the eight pistons,"}, {"s": 668.71, "e": 673.71, "t": "the toothed timing belt, and those tiny steel screws threaded to a fraction"}, {"s": 673.75, "e": 677.61, "t": "of a millimeter, and told you, nobody designed this kit."}, {"s": 678.05, "e": 680.67, "t": "A tornado just blew through a plastic factory,"}, {"s": 680.71, "e": 685.19, "t": "and all 270 pieces accidentally fell into place."}, {"s": 685.23, "e": 687.63, "t": "You'd laugh right out loud, wouldn't you?"}, {"s": 687.67, "e": 693.67, "t": "Every gear tooth, every screw thread, and every moving linkage unmistakably"}, {"s": 693.71, "e": 698.45, "t": "points to a mind, a purpose, and an intelligent designer."}, {"s": 699.33, "e": 704.61, "t": "Now, zoom out from our tabletop model to the real universe all around us."}, {"s": 704.65, "e": 709.37, "t": "From the exact carbon and hydrogen bonds that Griz studies in chemistry to"}, {"s": 709.41, "e": 713.89, "t": "the laws of thermodynamics and electromagnetism that work the exact same way"}, {"s": 713.93, "e": 717.89, "t": "every single second, whether you're standing in Gramps' garage or looking"}, {"s": 717.93, "e": 719.35, "t": "across a distant galaxy."}, {"s": 720.25, "e": 725.17, "t": "Why is our universe governed by dependable mathematical laws instead of random"}, {"s": 725.21, "e": 730.57, "t": "chaos? 3,000 years ago, King David looked up at the precision of the skies"}, {"s": 730.61, "e": 733.49, "t": "and wrote in Psalm 19 verses 1 and 2,"}, {"s": 733.53, "e": 736.05, "t": "the heavens declare the glory of God,"}, {"s": 736.09, "e": 738.43, "t": "and the sky above proclaims his handiwork."}, {"s": 738.97, "e": 743.33, "t": "Day to day pours out speech, and night to night reveals knowledge."}, {"s": 743.37, "e": 747.09, "t": "In context, David wasn't saying the stars speak with human voices."}, {"s": 747.13, "e": 751.73, "t": "He was marveling that the physical world God built is like an open book,"}, {"s": 751.77, "e": 755.63, "t": "pouring out constant evidence of the wisdom and power of its maker."}, {"s": 756.55, "e": 759.97, "t": "And in the New Testament, the Apostle Paul takes us even deeper."}, {"s": 760.01, "e": 764.41, "t": "Writing to the church at Colossae about the supreme majesty of Jesus Christ,"}, {"s": 764.45, "e": 768.37, "t": "Paul writes in Colossians chapter 1 verses 16 and 17,"}, {"s": 768.41, "e": 771.01, "t": "for by him all things were created,"}, {"s": 771.05, "e": 773.99, "t": "in heaven and on earth, visible and invisible."}, {"s": 774.49, "e": 777.69, "t": "All things were created through him and for him."}, {"s": 777.73, "e": 783.29, "t": "And he is before all things, and in him all things hold together."}, {"s": 783.33, "e": 786.71, "t": "Listen to those words in their true biblical context."}, {"s": 787.17, "e": 790.41, "t": "In him all things hold together."}, {"s": 790.45, "e": 794.81, "t": "Scripture teaches that God didn't just wind up creation like a toy clock and"}, {"s": 794.85, "e": 798.21, "t": "walk away. Right now, moment by moment,"}, {"s": 798.25, "e": 803.01, "t": "Jesus Christ actively sustains the very laws of physics and the atomic bonds"}, {"s": 803.05, "e": 806.53, "t": "holding every atom of carbon, iron, and oxygen together."}, {"s": 807.41, "e": 811.25, "t": "That is why Christians should never be afraid of deep science,"}, {"s": 811.29, "e": 816.49, "t": "chemistry, or technology. In fact, many of history's greatest scientists,"}, {"s": 816.53, "e": 819.29, "t": "men like Isaac Newton, chemist Robert Boyle,"}, {"s": 819.33, "e": 822.05, "t": "and electromagnetism pioneer Michael Faraday,"}, {"s": 822.09, "e": 826.41, "t": "were devoted believers who did groundbreaking experiments precisely because"}, {"s": 826.45, "e": 829.85, "t": "they trusted that a wise creator built an orderly,"}, {"s": 829.89, "e": 831.11, "t": "understandable world."}, {"s": 831.89, "e": 835.21, "t": "As King Solomon wrote in Proverbs chapter 25 verse 2,"}, {"s": 835.25, "e": 838.09, "t": "it is the glory of God to conceal things,"}, {"s": 838.13, "e": 840.53, "t": "but the glory of kings is to search them out."}, {"s": 841.37, "e": 845.09, "t": "Just as a wise ruler diligently investigates the facts,"}, {"s": 845.13, "e": 849.17, "t": "God delights when Thaniel, Griz, Haddie, James,"}, {"s": 849.21, "e": 854.05, "t": "Laila, and Ben use the sharp, curious minds he gave you to study how"}, {"s": 854.09, "e": 857.73, "t": "his world works, mastering every skill with excellence,"}, {"s": 857.77, "e": 860.59, "t": "helping others in need, and giving glory to God."}, {"s": 861.85, "e": 864.11, "t": "See you at Gramps' workbench for episode two."}]};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const tabBtns = document.querySelectorAll(".tab-btn[data-tab]");
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "lab3d") init3DLabOnce();
+    });
+  });
+
+  // Live Toggle Switches for Study Cards/Text & Subtitles (Zero Overlap!)
+  const vid = document.getElementById("mainVideo");
+  const toggleCards = document.getElementById("toggleStudyCards");
+  const toggleSubs = document.getElementById("toggleSubtitles");
+  const theaterTop = document.getElementById("theaterTop");
+  const sceneBanner = document.getElementById("sceneBanner");
+  const subtitleTray = document.getElementById("subtitleTray");
+  const videoStageBox = document.getElementById("videoStageBox");
+
+  function updateLayoutToggles() {
+    const showCards = toggleCards.checked;
+    const showSubs = toggleSubs.checked;
+    theaterTop.classList.toggle("notes-hidden", !showCards);
+    sceneBanner.classList.toggle("hidden", !showCards);
+    subtitleTray.classList.toggle("hidden", !showSubs);
+    videoStageBox.classList.toggle("rounded-all", !showCards && !showSubs);
+  }
+  toggleCards.addEventListener("change", updateLayoutToggles);
+  toggleSubs.addEventListener("change", updateLayoutToggles);
+  updateLayoutToggles();
+
+  function syncFullscreenTextTrack() {
+    if (!vid.textTracks || !vid.textTracks[0]) return;
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || vid.webkitDisplayingFullscreen);
+    vid.textTracks[0].mode = (isFs && toggleSubs.checked) ? "showing" : "disabled";
+  }
+  document.addEventListener("fullscreenchange", syncFullscreenTextTrack);
+  document.addEventListener("webkitfullscreenchange", syncFullscreenTextTrack);
+  vid.addEventListener("webkitbeginfullscreen", syncFullscreenTextTrack);
+  vid.addEventListener("webkitendfullscreen", syncFullscreenTextTrack);
+  toggleSubs.addEventListener("change", syncFullscreenTextTrack);
+  vid.addEventListener("loadedmetadata", syncFullscreenTextTrack);
+
+
+  // Sync Live Study Drawer & Subtitle Bar with video currentTime
+  const syncData = window.EP01_STUDY_SYNC || { chapter_jumps: [], chapters: [], subtitles: [] };
+  const jumpBar = document.getElementById("chapterJumpBar");
+  const jumpItems = (syncData.chapter_jumps && syncData.chapter_jumps.length) ? syncData.chapter_jumps : syncData.chapters;
+  jumpItems.forEach((ch, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "jump-chip";
+    const mm = Math.floor(ch.start / 60);
+    const ss = String(Math.floor(ch.start % 60)).padStart(2, "0");
+    btn.textContent = `${idx + 1}. ${ch.title.split(":")[0]} (${mm}:${ss})`;
+    btn.addEventListener("click", () => {
+      vid.currentTime = ch.start + 0.1;
+      vid.play();
+    });
+    jumpBar.appendChild(btn);
+  });
+
+  let activeCardStart = -1;
+  vid.addEventListener("timeupdate", () => {
+    const t = vid.currentTime || 0;
+    // Update subtitle tray
+    let subLine = "";
+    for (const s of syncData.subtitles) {
+      if (t >= s.s && t <= s.e) {
+        subLine = s.t;
+        break;
+      }
+    }
+    subtitleTray.textContent = subLine;
+
+    // Update docked study drawer across all 34 word-synced sub-cards!
+    for (const ch of syncData.chapters) {
+      if (t >= ch.start && t < ch.end) {
+        if (activeCardStart !== ch.start) {
+          activeCardStart = ch.start;
+          document.getElementById("liveSceneTitle").textContent = ch.title;
+          document.getElementById("liveManualRef").textContent = ch.manual_ref;
+          const mat = document.getElementById("liveManualMat");
+          const img = document.getElementById("liveManualImg");
+          if (ch.crop_rel) {
+            mat.classList.remove("hidden");
+            img.src = ch.crop_rel;
+          } else {
+            mat.classList.add("hidden");
+          }
+          document.getElementById("liveManualCap").textContent = ch.crop_cap;
+          document.getElementById("liveNotesHead").textContent = ch.notes_head;
+          const ul = document.getElementById("liveNotesList");
+          ul.innerHTML = "";
+          ch.bullets.forEach((b) => {
+            const li = document.createElement("li");
+            li.textContent = b;
+            ul.appendChild(li);
+          });
+        }
+        break;
+      }
+    }
+  });
+
+  // Persistent Workbench Checkboxes
+  document.querySelectorAll("#missionList input[type='checkbox']").forEach((cb) => {
+    const key = "v8_speedshop_" + cb.dataset.key;
+    cb.checked = localStorage.getItem(key) === "1";
+    cb.closest(".check-item").classList.toggle("done", cb.checked);
+    cb.addEventListener("change", () => {
+      localStorage.setItem(key, cb.checked ? "1" : "0");
+      cb.closest(".check-item").classList.toggle("done", cb.checked);
+    });
+  });
+
+  // Interactive 3D Lab
+  let labReady = false;
+  function init3DLabOnce() {
+    if (labReady || typeof THREE === "undefined" || !window.V8EngineRig) return;
+    labReady = true;
+    const vp = document.getElementById("labViewport");
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(vp.clientWidth, vp.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x060c15, 1);
+    vp.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, vp.clientWidth / vp.clientHeight, 0.1, 200);
+    scene.add(new THREE.AmbientLight(0xd4e6ff, 0.78));
+    const kl = new THREE.DirectionalLight(0xfff4e0, 1.28);
+    kl.position.set(10, 16, 14);
+    scene.add(kl);
+    const rl = new THREE.DirectionalLight(0x4ad8ff, 0.85);
+    rl.position.set(-14, 9, -12);
+    scene.add(rl);
+    const grid = new THREE.GridHelper(30, 30, 0x24527a, 0x11263c);
+    grid.position.y = -3.25;
+    scene.add(grid);
+
+    const rig = window.V8EngineRig.buildPlayzV8Rig(THREE, scene);
+
+    let yaw = 0.58, pitch = 0.24, dist = 14.5;
+    let dragging = false, lx = 0, ly = 0, pinchDist0 = 0;
+    vp.addEventListener("mousedown", (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      yaw -= (e.clientX - lx) * 0.007;
+      pitch = Math.max(-0.45, Math.min(1.25, pitch + (e.clientY - ly) * 0.007));
+      lx = e.clientX; ly = e.clientY;
+    });
+    vp.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        dragging = true; lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+      } else if (e.touches.length === 2) {
+        dragging = false;
+        pinchDist0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    vp.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 1 && dragging) {
+        e.preventDefault();
+        yaw -= (e.touches[0].clientX - lx) * 0.0075;
+        pitch = Math.max(-0.45, Math.min(1.25, pitch + (e.touches[0].clientY - ly) * 0.007));
+        lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+      } else if (e.touches.length === 2 && pinchDist0 > 0) {
+        e.preventDefault();
+        const d1 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        dist = Math.max(6.5, Math.min(28.0, dist * (pinchDist0 / Math.max(10, d1))));
+        pinchDist0 = d1;
+      }
+    }, { passive: false });
+    vp.addEventListener("touchend", () => { dragging = false; pinchDist0 = 0; });
+    vp.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      dist = Math.max(6.5, Math.min(28.0, dist + e.deltaY * 0.01));
+    }, { passive: false });
+
+    document.getElementById("btnResetCam").addEventListener("click", () => {
+      yaw = 0.58; pitch = 0.24; dist = 14.5;
+    });
+
+    const rngExplode = document.getElementById("rngExplode");
+    const rngRpm = document.getElementById("rngRpm");
+    const rngDeg = document.getElementById("rngDeg");
+    let crankRad = 0;
+
+    rngExplode.addEventListener("input", () => {
+      const v = Number(rngExplode.value);
+      document.getElementById("lblExplode").textContent = v + "%";
+      rig.setExplode(v / 100);
+    });
+    rngRpm.addEventListener("input", () => {
+      const v = Number(rngRpm.value);
+      document.getElementById("lblRpm").textContent = v === 0 ? "Hand-Crank Mode" : v + " RPM";
+    });
+    rngDeg.addEventListener("input", () => {
+      rngRpm.value = 0;
+      document.getElementById("lblRpm").textContent = "Hand-Crank Mode";
+      const d = Number(rngDeg.value);
+      document.getElementById("lblDeg").textContent = d + "°";
+      crankRad = (d * Math.PI) / 180;
+    });
+
+    document.querySelectorAll("#layerBtns .preset-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#layerBtns .preset-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        rig.setLayerMode(b.dataset.mode, b.dataset.sub);
+      });
+    });
+
+    document.querySelectorAll("#timingBtns .preset-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#timingBtns .preset-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        rig.setTimingMode(b.dataset.real === "1");
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (!vp.clientWidth) return;
+      camera.aspect = vp.clientWidth / vp.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(vp.clientWidth, vp.clientHeight);
+    });
+
+    let lastT = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      const rpm = Number(rngRpm.value);
+      if (rpm > 0) {
+        crankRad += dt * (rpm / 140);
+        const degMod = Math.round((((crankRad * 180) / Math.PI) % 720 + 720) % 720);
+        rngDeg.value = degMod;
+        document.getElementById("lblDeg").textContent = degMod + "°";
+      }
+      rig.setCrankAngle(crankRad, true);
+      camera.position.set(
+        Math.sin(yaw) * Math.cos(pitch) * dist,
+        1.35 + Math.sin(pitch) * dist,
+        Math.cos(yaw) * Math.cos(pitch) * dist
+      );
+      camera.lookAt(0, 1.35, 0);
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
