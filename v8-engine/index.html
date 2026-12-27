@@ -427,8 +427,8 @@
           <div class="scene-banner-ref" id="liveManualRef">SERIES OVERVIEW</div>
         </div>
         <div class="video-stage" id="videoStageBox">
-          <video id="mainVideo" controls playsinline preload="metadata" crossorigin="anonymous" src="">
-            <track id="vttTrack" kind="subtitles" srclang="en" label="English" src="" />
+          <video id="mainVideo" controls playsinline preload="metadata">
+            <track id="vttTrack" kind="subtitles" srclang="en" label="English" />
           </video>
         </div>
         <div class="subtitle-tray" id="subtitleTray">
@@ -765,6 +765,13 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     });
   }
 
+  function safeGetStorage(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSetStorage(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
   function renderMissionChecklist(epId) {
     const m = MISSIONS[epId] || MISSIONS.ep01;
     document.getElementById("missionHeading").textContent = m.heading;
@@ -774,7 +781,7 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     m.items.forEach((it) => {
       const lbl = document.createElement("label");
       const storageKey = "v8_speedshop_" + it.key;
-      const isDone = localStorage.getItem(storageKey) === "1";
+      const isDone = safeGetStorage(storageKey) === "1";
       lbl.className = "check-item" + (isDone ? " done" : "");
       lbl.innerHTML = `
         <input type="checkbox" ${isDone ? "checked" : ""} />
@@ -785,7 +792,7 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
       `;
       const cb = lbl.querySelector("input");
       cb.addEventListener("change", () => {
-        localStorage.setItem(storageKey, cb.checked ? "1" : "0");
+        safeSetStorage(storageKey, cb.checked ? "1" : "0");
         lbl.classList.toggle("done", cb.checked);
       });
       list.appendChild(lbl);
@@ -803,10 +810,19 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     document.querySelectorAll("[data-ep-card]").forEach((c) => c.classList.toggle("playing", c.dataset.epCard === epId));
 
     vid.pause();
-    vid.src = ep.video_src;
-    if (vttTrack) {
-      vttTrack.src = ep.vtt_src || "";
+    if (ep.video_src.indexOf("http") === 0 && window.location.protocol !== "file:") {
+      vid.setAttribute("crossorigin", "anonymous");
+    } else {
+      vid.removeAttribute("crossorigin");
     }
+    if (vttTrack) {
+      if (ep.vtt_src) {
+        vttTrack.setAttribute("src", ep.vtt_src);
+      } else {
+        vttTrack.removeAttribute("src");
+      }
+    }
+    vid.src = ep.video_src;
     vid.load();
 
     document.getElementById("jumpHeading").textContent = `Jump to Any Chapter in ${ep.short_label} (${ep.duration_label})`;
