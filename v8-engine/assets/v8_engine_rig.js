@@ -513,6 +513,20 @@
       dRod.rotation.x = Math.PI / 2;
       camSpin.add(dRod);
 
+      const lobeShape = new THREE.Shape();
+      lobeShape.absarc(0, 0, 0.17, Math.PI, Math.PI * 2, false);
+      lobeShape.quadraticCurveTo(0.16, 0.22, 0, 0.30);
+      lobeShape.quadraticCurveTo(-0.16, 0.22, -0.17, 0);
+      const lobeGeo = new THREE.ExtrudeGeometry(lobeShape, {
+        depth: 0.20,
+        bevelEnabled: true,
+        bevelThickness: 0.018,
+        bevelSize: 0.015,
+        bevelSegments: 2,
+        curveSegments: 20,
+      });
+      lobeGeo.translate(0, 0, -0.10);
+
       for (let l = 0; l < 8; l++) {
         const c = Math.floor(l / 2);
         const v = l % 2;
@@ -520,21 +534,7 @@
         const lobeGroup = new THREE.Group();
         lobeGroup.position.z = zLobe;
         lobeGroup.rotation.z = valves[l].lobePhase;
-
-        const baseCyl = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.19, 0.19, 0.22, 16),
-          mats.camGrey
-        );
-        baseCyl.rotation.x = Math.PI / 2;
-        lobeGroup.add(baseCyl);
-
-        const nose = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.12, 0.17, 0.20, 14),
-          mats.camGrey
-        );
-        nose.rotation.x = Math.PI / 2;
-        nose.position.y = 0.14;
-        lobeGroup.add(nose);
+        lobeGroup.add(new THREE.Mesh(lobeGeo, mats.camGrey));
         camSpin.add(lobeGroup);
       }
       root.add(registerPart(camWrapper, normalVec.clone().multiplyScalar(3.15), "timing_cooling"));
@@ -665,7 +665,19 @@
     ];
     const idlers = [];
     for (const [ix, iy] of idlerCoords) {
-      const idl = createToothedGear(THREE, 0.36, 0.24, 11, mats.playzGearRed, 0.16);
+      const idl = new THREE.Group();
+      const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 24), mats.playzGearRed);
+      roller.rotation.x = Math.PI / 2;
+      idl.add(roller);
+      for (const fz of [-0.11, 0.11]) {
+        const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.03, 24), mats.playzGearRed);
+        fl.rotation.x = Math.PI / 2;
+        fl.position.z = fz;
+        idl.add(fl);
+      }
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.30, 16), mats.chromeRod);
+      pin.rotation.x = Math.PI / 2;
+      idl.add(pin);
       idl.position.set(ix, iy, zTiming);
       timingGroup.add(idl);
       idlers.push(idl);
