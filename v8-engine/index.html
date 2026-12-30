@@ -7,6 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 <meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1828'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='bold' fill='%23ebb644' text-anchor='middle'%3EV8%3C/text%3E%3C/svg%3E" />
 <title>Gramps' V8 Speed Shop — Complete 8-Episode Build Theater & 3D Knock-Down Engine Lab</title>
 <style>
   :root {
@@ -440,7 +441,7 @@
       <!-- Docked Right-Hand Live Study & Manual Card Drawer (Zero Overlap With Video!) -->
       <aside class="study-drawer" id="liveStudyDrawer">
         <div class="manual-mat" id="liveManualMat">
-          <img id="liveManualImg" src="" alt="Manual Diagram" />
+          <img id="liveManualImg" alt="Manual Diagram" />
         </div>
         <div class="manual-cap" id="liveManualCap">DR. STEM / PLAYZ V8 MODEL KIT</div>
         <div class="study-heading" id="liveNotesHead">Welcome to Gramps' V8 Speed Shop!</div>
@@ -590,7 +591,7 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     });
   });
 
-  const BUILD_ID = "20261230_v10_ep02_4way_sync";
+  const BUILD_ID = "20261230_v11_ep02_4way_sync";
   const vid = document.getElementById("mainVideo");
   const toggleCards = document.getElementById("toggleStudyCards");
   const toggleSubs = document.getElementById("toggleSubtitles");
@@ -599,50 +600,19 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
   const subtitleTray = document.getElementById("subtitleTray");
   const videoStageBox = document.getElementById("videoStageBox");
 
-  let activeVttBlobUrl = null;
-  let activeTrackEl = null;
+  let masterTextTrack = null;
 
-  function fmtVttTimestamp(sec) {
-    const msTotal = Math.max(0, Math.round(sec * 1000));
-    const hh = String(Math.floor(msTotal / 3600000)).padStart(2, "0");
-    const mm = String(Math.floor((msTotal % 3600000) / 60000)).padStart(2, "0");
-    const ss = String(Math.floor((msTotal % 60000) / 1000)).padStart(2, "0");
-    const ms = String(msTotal % 1000).padStart(3, "0");
-    return `${hh}:${mm}:${ss}.${ms}`;
-  }
-
-  function rebuildEpisodeTextTrack(subtitles) {
-    if (activeVttBlobUrl) {
-      try { URL.revokeObjectURL(activeVttBlobUrl); } catch (e) {}
-      activeVttBlobUrl = null;
-    }
-    if (vid.textTracks) {
+  function ensureMasterTextTrack() {
+    if (masterTextTrack && vid.textTracks) {
       for (let i = 0; i < vid.textTracks.length; i++) {
-        vid.textTracks[i].mode = "disabled";
+        if (vid.textTracks[i] === masterTextTrack) return masterTextTrack;
       }
     }
-    vid.querySelectorAll("track").forEach((tr) => tr.remove());
-    activeTrackEl = null;
-
-    if (!subtitles || !subtitles.length || typeof Blob === "undefined" || typeof URL === "undefined") return;
-    const lines = ["WEBVTT", ""];
-    for (let i = 0; i < subtitles.length; i++) {
-      const s = subtitles[i];
-      lines.push(String(i + 1));
-      lines.push(`${fmtVttTimestamp(s.s)} --> ${fmtVttTimestamp(s.e)}`);
-      lines.push(s.t);
-      lines.push("");
+    if (typeof vid.addTextTrack === "function") {
+      masterTextTrack = vid.addTextTrack("subtitles", "English", "en");
+      masterTextTrack.mode = "hidden";
     }
-    try {
-      activeVttBlobUrl = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/vtt" }));
-      const tr = document.createElement("track");
-      tr.kind = "subtitles";
-      tr.srclang = "en";
-      tr.label = "English";
-      tr.src = activeVttBlobUrl;
-      vid.appendChild(tr);
-      activeTrackEl = tr;
-    } catch (e) {}
+    return masterTextTrack;
   }
 
   function updateLayoutToggles() {
@@ -661,12 +631,36 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || vid.webkitDisplayingFullscreen);
     if (vid.textTracks) {
       for (let i = 0; i < vid.textTracks.length; i++) {
-        vid.textTracks[i].mode = "disabled";
+        const tr = vid.textTracks[i];
+        if (tr === masterTextTrack) {
+          tr.mode = (isFs && toggleSubs.checked) ? "showing" : "hidden";
+        } else {
+          tr.mode = "disabled";
+        }
       }
     }
-    if (activeTrackEl && activeTrackEl.track) {
-      activeTrackEl.track.mode = (isFs && toggleSubs.checked) ? "showing" : "disabled";
+  }
+
+  function rebuildEpisodeTextTrack(subtitles) {
+    vid.querySelectorAll("track").forEach((tr) => tr.remove());
+    const tt = ensureMasterTextTrack();
+    if (!tt) return;
+    tt.mode = "hidden";
+    if (tt.cues) {
+      while (tt.cues.length > 0) {
+        tt.removeCue(tt.cues[0]);
+      }
     }
+    const CueCtor = window.VTTCue || window.TextTrackCue;
+    if (CueCtor && subtitles && subtitles.length) {
+      for (let i = 0; i < subtitles.length; i++) {
+        const s = subtitles[i];
+        if (isFinite(s.s) && isFinite(s.e) && s.e > s.s) {
+          tt.addCue(new CueCtor(s.s, s.e, s.t));
+        }
+      }
+    }
+    syncFullscreenTextTrack();
   }
   document.addEventListener("fullscreenchange", syncFullscreenTextTrack);
   document.addEventListener("webkitfullscreenchange", syncFullscreenTextTrack);
@@ -868,11 +862,10 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     } else {
       vid.removeAttribute("crossorigin");
     }
-    rebuildEpisodeTextTrack(syncData.subtitles || []);
     vid.src = ep.video_src;
     vid.load();
+    rebuildEpisodeTextTrack(syncData.subtitles || []);
     try { vid.currentTime = 0; } catch (e) {}
-    syncFullscreenTextTrack();
 
     document.getElementById("jumpHeading").textContent = `Jump to Any Chapter in ${ep.short_label} (${ep.duration_label})`;
     const jumpBar = document.getElementById("chapterJumpBar");
@@ -917,7 +910,7 @@ window.V8_EPISODES = {"ep01": {"short_label": "Episode 01", "duration_label": "1
     let subLine = "";
     for (let i = 0; i < subs.length; i++) {
       const s = subs[i];
-      if (t >= s.s && t <= s.e) {
+      if (t >= s.s && t < s.e) {
         subLine = s.t;
         break;
       }
